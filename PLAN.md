@@ -71,7 +71,7 @@ that feeds them. No stream is the goal by itself. Jesus is the goal, and revival
 |---|---|
 | A place to give | Giving page with monthly or one-time gifts (see the legal steps in section 6 first) |
 | Updates feed | A secure updates page that partners can install on their phone as an app (PWA) |
-| Signal | Each update is also posted to my Signal group. An invite link to join the group goes on the site |
+| Signal | The group **already exists**. Each update is also posted there, and its invite link goes on the site |
 | Email | The same updates go out by email (the `support-updates` repo already does this weekly) |
 | Partner accounts | Partners sign in with an emailed link (no password) to manage their gift and how they hear from me |
 | Connect to the ministry site | Linked from ivankovalenko.com (see "How it all connects" below) |
@@ -139,6 +139,6 @@ Then:
 - [ ] Monthly support goal
 - [ ] Fiscal sponsor (church or ministry) or my own nonprofit?
 - [x] Podcast: *Well Done*
-- [ ] Signal group invite link
+- [ ] Signal group invite link (the group already exists, so the link just needs adding to the site)
 - [ ] Jesus People Network: what's the relationship, and should it be named on the site?
 - [ ] What should the site say about me, and how much (given the "not an authority yet" timing)?
