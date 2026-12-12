@@ -114,6 +114,24 @@ h2{font-size:clamp(36px,5vw,56px);margin-bottom:22px}
 .steps b{display:block}
 .steps span{color:var(--muted);font-size:15px}
 
+/* partner sign-in */
+.partner{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,32px);scroll-margin-top:24px}
+.partner h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;line-height:1.1;margin:0 0 8px}
+.partner p{margin:0 0 16px;color:var(--muted);max-width:60ch}
+.partner [hidden]{display:none!important}
+.b-google{background:var(--bg);border-color:var(--line);color:var(--ink);gap:10px}
+.b-google svg{width:20px;height:20px}
+.note{border-left:3px solid var(--coral);padding:4px 0 4px 14px;margin:0 0 18px}
+.note p{margin:0;color:var(--ink)}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:6px}
+.who a{color:var(--coral);font-weight:600;text-decoration:none}
+.updates{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
+.updates>li{padding:22px 0;border-bottom:1px solid var(--line)}
+.updates time{display:block;font-size:13px;font-weight:600;color:var(--coral);margin-bottom:4px}
+.updates h4{margin:0 0 8px;font-size:20px}
+.updates p{margin:0 0 10px}
+.updates .pray{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+
 footer{background:var(--deep);color:#bcb0b8;font-size:14px;padding:34px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer strong{color:#fff;font-weight:600}
@@ -301,7 +319,23 @@ footer strong{color:#fff;font-weight:600}
     <div class="btns" style="margin-top:34px">
       <a class="btn b-coral" href="#join">Give<span class="tag">soon</span></a>
       <a class="btn b-ghost" href="#join">Join the Signal group</a>
-      <a class="btn b-ghost" href="#join">Partner sign-in<span class="tag">soon</span></a>
+      <a class="btn b-ghost" href="#partners">Partner sign-in</a>
+    </div>
+
+    <div class="partner" id="partners" aria-live="polite">
+      <div data-state="signed-out">
+        <h3>Partner updates</h3>
+        <p>Updates and prayer requests are for partners. Sign in with the Google account you gave me to read them.</p>
+        <div class="note" data-msg="not-approved" hidden><p><strong>Thanks for signing in.</strong> That Google account isn't on the partner list yet. If you'd like to receive updates, let me know which email to add and I'll get you set up.</p></div>
+        <div class="note" data-msg="error" hidden><p>Something went wrong while signing in. Please try again.</p></div>
+        <div class="note" data-msg="signed-out" hidden><p>You're signed out. Thank you for praying with me.</p></div>
+        <a class="btn b-google" href="/auth/login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</a>
+      </div>
+      <div data-state="signed-in" hidden>
+        <div class="who"><h3>Welcome, <span data-name></span></h3><a href="/auth/logout">Sign out</a></div>
+        <p>Thank you for carrying the vision with me. Here's the latest.</p>
+        <ol class="updates" data-updates></ol>
+      </div>
     </div>
 
     <ol class="steps">
@@ -315,5 +349,50 @@ footer strong{color:#fff;font-weight:600}
 <footer>
   <div class="wrap"><span><strong>Ivan Kovalenko Ministries</strong> · Los Angeles, California</span><span>Jesus is the center and the goal.</span></div>
 </footer>
+<script>
+// Partner sign-in. The updates themselves come from /api/updates, which only answers
+// for a signed-in, approved partner; nothing partner-only is in this page's HTML.
+(function () {
+  var box = document.getElementById("partners");
+  var out = box.querySelector('[data-state="signed-out"]');
+  var inn = box.querySelector('[data-state="signed-in"]');
+  var params = new URLSearchParams(location.search);
+  var msg = params.get("signin");
+  if (msg) {
+    var note = box.querySelector('[data-msg="' + msg + '"]');
+    if (note) note.hidden = false;
+    params.delete("signin");
+    var q = params.toString();
+    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+  }
+  function el(tag, text) { var e = document.createElement(tag); if (text != null) e.textContent = text; return e; }
+  function fmt(d) {
+    var t = new Date(d + "T12:00:00");
+    return isNaN(t) ? d : t.toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+  }
+  fetch("/api/updates", { credentials: "same-origin", headers: { accept: "application/json" } })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (data) {
+      if (!data) return;
+      box.querySelector("[data-name]").textContent = data.member.name;
+      var list = box.querySelector("[data-updates]");
+      data.updates.forEach(function (u) {
+        var li = el("li");
+        var time = el("time", fmt(u.date)); time.dateTime = u.date; li.appendChild(time);
+        li.appendChild(el("h4", u.title));
+        (u.body || []).forEach(function (p) { li.appendChild(el("p", p)); });
+        if (u.prayer && u.prayer.length) {
+          li.appendChild(el("p", "Please pray for:"));
+          var ul = el("ul"); ul.className = "pray";
+          u.prayer.forEach(function (p) { ul.appendChild(el("li", p)); });
+          li.appendChild(ul);
+        }
+        list.appendChild(li);
+      });
+      out.hidden = true; inn.hidden = false;
+    })
+    .catch(function () {});
+})();
+</script>
 </body>
 </html>
