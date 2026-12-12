@@ -97,9 +97,8 @@ secret.) The tables are created automatically on the first deploy.
 
 ### 3. Create the Cloudflare Pages project and deploy
 
-1. The first deploy creates the Pages project `support-raising` for you. (Or create it yourself: **Workers & Pages → Create → Pages → Direct upload**, project name `support-raising`
-   (or `npx wrangler pages project create support-raising --production-branch claude/wizardly-ritchie-a7gu3x`).
-   Its **production branch** must be `claude/wizardly-ritchie-a7gu3x`.
+1. The first deploy creates the Pages project `support-raising` for you. (Or create it yourself: **Workers & Pages → Create → Pages → Direct upload**, project name `support-raising`,
+   production branch `claude/wizardly-ritchie-a7gu3x`.)
 2. **My Profile → API Tokens → Create Token → Custom token** with **Account → Cloudflare Pages → Edit**
    and **Account → D1 → Edit**.
 3. In GitHub, **this repo → Settings → Secrets and variables → Actions**, add:
