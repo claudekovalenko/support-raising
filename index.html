@@ -74,6 +74,16 @@ h2{font-size:clamp(36px,5vw,56px);margin-bottom:22px}
 .mouth cite{display:block;font:500 14px "Instrument Sans",sans-serif;font-style:normal;margin-top:10px;color:#ffb3a3}
 .goal{margin-top:clamp(48px,7vw,80px);padding-top:clamp(32px,5vw,48px);border-top:1px solid rgba(255,255,255,.25)}
 .goal .big{font-family:"Instrument Serif",serif;font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:0;max-width:20ch;color:#fff}
+.mouth{padding-bottom:clamp(24px,4vw,40px)}
+.sea{position:relative;padding-bottom:0;padding-top:clamp(24px,4vw,40px);color:#fff;background:linear-gradient(180deg,#8e1f3f 0%,#c9304a 45%,#ff8a4c 100%)}
+.sea .wrap{position:relative;z-index:1;text-align:center}
+.fttt{list-style:none;margin:10px 0 28px;padding:0;display:grid;gap:clamp(10px,2vw,18px)}
+.fttt span{display:block;font-family:"Instrument Serif",serif;font-size:clamp(48px,9vw,104px);line-height:1}
+.fttt li:last-child span{font-style:italic;color:var(--sun)}
+.fttt small{display:block;font-size:15px;color:#ffd9cf;margin-top:4px}
+.sea blockquote{font-size:clamp(20px,2.4vw,26px);max-width:34ch;margin:0 auto;color:#fff}
+.sea cite{display:block;font:500 14px "Instrument Sans",sans-serif;font-style:normal;margin-top:10px;color:#ffd9cf}
+.sea svg{display:block;width:100%;height:auto;margin-top:clamp(20px,4vw,40px)}
 .hist .intro{color:var(--muted);max-width:60ch;margin:0}
 .tl{list-style:none;margin:40px 0 0;padding:0;border-left:3px solid var(--line)}
 .tl li{position:relative;display:grid;gap:4px 28px;padding:0 0 30px 26px}
@@ -243,15 +253,40 @@ footer strong{color:#fff;font-weight:600}
 </section>
 <section class="mouth">
   <div class="wrap">
-    <p class="sn" style="color:var(--sun)">Where it all flows</p>
+    <p class="sn" style="color:var(--sun)">Where the streams flow</p>
     <h2>Revival in Los Angeles, and an awakening across America.</h2>
     <blockquote>"Everything will live where the river goes."<cite>Ezekiel 47:9</cite></blockquote>
-    <div class="goal">
-      <p class="sn" style="color:var(--sun)">And the end of it all</p>
-      <p class="big">Jesus is the source of every stream, and He is the goal of the river.</p>
-      <blockquote>"For from him and through him and to him are all things. To him be glory forever. Amen."<cite>Romans 11:36</cite></blockquote>
-    </div>
   </div>
+</section>
+<section class="sea">
+  <div class="wrap">
+    <p class="sn" style="color:var(--sun)">And where the river ends</p>
+    <ol class="fttt">
+      <li><span>From Him</span><small>Jesus, the source of every stream</small></li>
+      <li><span>Through Him</span><small>by His Spirit, in every part of the work</small></li>
+      <li><span>To Him</span><small>the goal the whole river runs toward</small></li>
+    </ol>
+    <blockquote>"For from him and through him and to him are all things. To him be glory forever. Amen."<cite>Romans 11:36</cite></blockquote>
+  </div>
+  <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="seaglow" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset=".5" stop-color="#ffc94a" stop-opacity=".35"/><stop offset="1" stop-color="#ffc94a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect x="0" y="0" width="1440" height="190" fill="url(#seaglow)"/>
+    <circle cx="720" cy="190" r="110" fill="#ffe27a"/>
+    <rect x="0" y="190" width="1440" height="170" fill="#5a1430"/>
+    <path d="M660 190 L780 190 L900 360 L540 360Z" fill="url(#path)"/>
+    <g fill="none" stroke="#ff8a4c" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M80 222 q40 -10 80 0 t80 0"/><path d="M1180 222 q40 -10 80 0 t80 0"/>
+      <path d="M260 262 q50 -12 100 0 t100 0"/><path d="M980 262 q50 -12 100 0 t100 0"/>
+      <path d="M40 312 q60 -14 120 0 t120 0"/><path d="M1160 312 q60 -14 120 0 t120 0"/>
+      <path d="M420 330 q50 -12 100 0"/><path d="M920 330 q50 -12 100 0"/>
+    </g>
+    <g fill="none" stroke="#fff3b0" stroke-width="4" stroke-linecap="round" opacity=".8">
+      <path d="M680 214 h80"/><path d="M650 246 h140"/><path d="M610 290 h220"/>
+    </g>
+  </svg>
 </section>
 
 <section class="join" id="join">
@@ -261,12 +296,12 @@ footer strong{color:#fff;font-weight:600}
     <div class="ways">
       <div class="way"><b>Pray</b><p>Get regular updates and prayer requests as a prayer partner.</p></div>
       <div class="way"><b>Give</b><p>Monthly or one-time gifts that keep every stream flowing, or give to one stream in particular.</p></div>
-      <div class="way"><b>Stay close</b><p>Join the Signal group where I already share news and prayer requests, or follow the updates feed on your phone.</p></div>
+      <div class="way"><b>Stay close</b><p>Partners get a short text or email when there's news, with a personal link that signs them in to read the full update here. You can also join the Signal group.</p></div>
     </div>
     <div class="btns" style="margin-top:34px">
       <a class="btn b-coral" href="#join">Give<span class="tag">soon</span></a>
       <a class="btn b-ghost" href="#join">Join the Signal group</a>
-      <a class="btn b-ghost" href="#join">Read updates<span class="tag">soon</span></a>
+      <a class="btn b-ghost" href="#join">Partner sign-in<span class="tag">soon</span></a>
     </div>
 
     <ol class="steps">

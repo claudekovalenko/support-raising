@@ -76,8 +76,8 @@ all things. To him be glory forever."* (Romans 11:36)
 | Need | Plan |
 |---|---|
 | A place to give | Giving page with monthly or one-time gifts (see the legal steps in section 6 first) |
-| Updates feed | A secure updates page that partners can install on their phone as an app (PWA) |
-| Signal | The group **already exists**. Each update is also posted there, and its invite link goes on the site |
+| Updates feed | Updates live **on the site, behind sign-in**. Partners get a short text or email preview with a personal link that signs them in and opens the full update (built in `support-raising-manager`). They can install the site on their phone as an app (PWA) |
+| Signal | The group **already exists**. Each update gets a short preview there that links back to the site, and its invite link goes on the site |
 | Email | The same updates go out by email (the `support-updates` repo already does this weekly) |
 | Partner accounts | Partners sign in with an emailed link (no password) to manage their gift and how they hear from me |
 | Connect to the ministry site | Linked from ivankovalenko.com (see "How it all connects" below) |
