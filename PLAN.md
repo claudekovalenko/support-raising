@@ -32,24 +32,38 @@ praying for it, giving to it, and joining in where God leads them.
 - **Evangelism**: sharing the gospel and calling people to Christ.
 - **Teaching**: opening the Word so that new believers become rooted disciples.
 
-## 3. Current areas of ministry (what support goes toward)
+## 3. Streams toward revival
+
+Think of everything as **streams flowing toward one river: revival in Los Angeles**, then an
+awakening across America. Each ministry area is a stream. Each way of supporting is a stream
+that feeds them. No stream is the goal by itself. Jesus is the goal, and revival is the river.
+
+```
+ Prayer · Monthly · One-time · Churches · Designated   ← streams of support
+                     │
+   Word · Podcast · Prayer & local church · Social media   ← streams of ministry
+                     │
+          Revival in LA → Awakening in America
+```
+
+### Ministry streams (what support goes toward)
 
 | Area | What it is | What support makes possible |
 |---|---|---|
 | **Podcast** | *Well Done*, on Spotify and Apple Podcasts | Equipment, hosting, editing time |
 | **Sharing the Word** | Preaching, teaching, and evangelism in LA | Time freed up for ministry, travel, materials |
-| **Revival in LA** | Prayer, gatherings, and work alongside local churches | Gatherings, outreach, hospitality |
+| **Prayer and the local church** | Prayer, gatherings, and work alongside local churches | Gatherings, outreach, hospitality |
 | **Social media ministry** | Building platforms for the **Jesus People Network** and related projects | Tools, design, content creation |
 
 *To decide:* a monthly support goal, and how it splits across these areas.
 
-## 4. Streams of support
+## 4. Streams of support (what feeds the ministry streams)
 
 1. **Prayer partners**: the base layer. No money asked. They get updates and prayer requests.
 2. **Monthly partners**: recurring gifts (the backbone of sustainable ministry).
 3. **One-time gifts**: for specific needs (podcast gear, an outreach event).
 4. **Church partners**: churches that adopt the work as part of their missions giving.
-5. **Project gifts**: designated giving to a specific area (podcast, social media ministry).
+5. **Designated gifts**: giving to one stream in particular (the podcast, social media ministry).
 
 ## 5. What the platform needs to do
 

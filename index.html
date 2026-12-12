@@ -5,78 +5,227 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Partner with Ivan Kovalenko Ministries (draft)</title>
-<meta name="claude:search" content="A draft ministry partner page describing a vision for revival in Los Angeles. Visitors read the vision, the current areas of ministry and a podcast, and the ways to pray, give or stay connected. A simple single-column page with warm serif type and cards.">
+<meta name="claude:search" content="A draft ministry partner page describing a vision for revival in Los Angeles. Visitors read the vision, the current areas of ministry and a podcast, and the ways to pray, give or stay connected. It opens with an illustrated sunrise over the Los Angeles skyline, with bold serif headlines in coral, deep ink and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1f1d1a; --muted:#6b645b; --paper:#faf7f2; --accent:#8a4b2a; --line:#e6dfd4; }
-  * { box-sizing:border-box; }
-  body { margin:0; font:17px/1.65 Georgia, "Times New Roman", serif; color:var(--ink); background:var(--paper); }
-  .draft { background:#fff3cd; color:#5c4400; font:14px/1.4 system-ui, sans-serif; text-align:center; padding:8px 12px; }
-  header { padding:72px 22px 48px; text-align:center; border-bottom:1px solid var(--line); }
-  header h1 { font-size:clamp(30px,7vw,48px); line-height:1.15; margin:0 0 14px; font-weight:normal; }
-  header p { max-width:560px; margin:0 auto; color:var(--muted); }
-  main { max-width:680px; margin:0 auto; padding:8px 22px 64px; }
-  section { padding:36px 0; border-bottom:1px solid var(--line); }
-  h2 { font:600 13px/1 system-ui, sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 16px; }
-  blockquote { margin:0; padding:0 0 0 18px; border-left:3px solid var(--accent); color:var(--muted); font-style:italic; }
-  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
-  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:18px; }
-  .card h3 { margin:0 0 6px; font-size:18px; }
-  .card p { margin:0; color:var(--muted); font-size:15px; }
-  .btn { display:inline-block; font:600 15px system-ui, sans-serif; text-decoration:none; padding:12px 18px; border-radius:8px; margin:6px 6px 0 0; }
-  .primary { background:var(--accent); color:#fff; }
-  .ghost { border:1px solid var(--accent); color:var(--accent); }
-  .soon { opacity:.55; pointer-events:none; }
-  footer { text-align:center; color:var(--muted); font:13px system-ui, sans-serif; padding:28px 22px; }
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#130f17);
+  --ink:light-dark(#1b1420,#f6eff2);
+  --muted:light-dark(#5e5560,#bcb0b8);
+  --coral:#ff5b3a;--sun:#ffc94a;--deep:#1b1420;
+  --line:light-dark(#ece6ea,#2a2330);
+  --card:light-dark(#fbf8f9,#1c1721)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,blockquote{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.draft{background:var(--deep);color:#f6eff2;font-size:13px;text-align:center;padding:7px 12px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#ff8a4c 0%,#ff5b3a 46%,#e23d4a 100%);color:#fff;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;padding-top:clamp(56px,10vw,110px);padding-bottom:clamp(200px,34vw,360px)}
+.kicker{font-weight:600;font-size:15px;opacity:.92;margin:0 0 18px}
+.hero h1{font-size:clamp(44px,8.4vw,96px);max-width:11ch;color:#fff}
+.hero h1 em{font-style:italic;color:var(--sun)}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:36ch;margin:22px 0 30px;opacity:.95}
+.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;z-index:1;display:block}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.b-dark{background:var(--deep);color:#fff}
+.b-line{border-color:#fff;color:#fff}
+.b-coral{background:var(--coral);color:#fff}
+.b-ghost{border-color:var(--line);color:var(--ink)}
+.tag{font-size:12px;font-weight:600;opacity:.7;margin-left:8px}
+
+/* sections */
+section{padding:clamp(64px,9vw,110px) 0}
+h2{font-size:clamp(36px,5vw,56px);margin-bottom:22px}
+.two{display:grid;gap:clamp(28px,5vw,72px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.two p{margin:0 0 16px;color:var(--muted);max-width:62ch}
+.two p strong{color:var(--ink);font-weight:600}
+
+.verse{background:var(--deep);color:#f6eff2}
+.verse blockquote{font-size:clamp(30px,4.6vw,58px);max-width:22ch}
+.verse blockquote em{color:var(--sun)}
+.verse cite{display:block;margin-top:22px;font-style:normal;font-size:15px;color:#bcb0b8}
+
+.areas{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:34px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.flow{display:block;width:100%;height:clamp(90px,12vw,170px);margin-top:34px}
+.river{text-align:center;font-family:"Instrument Serif",serif;font-size:clamp(24px,3vw,34px);color:var(--coral);margin:14px 0 0}
+.sn{display:block;font-size:13px;font-weight:600;color:var(--coral);margin-bottom:4px}
+.area svg{width:44px;height:44px;margin-bottom:16px}
+.area h3{margin:0 0 6px;font-size:20px}
+.area p{margin:0;color:var(--muted);font-size:16px}
+.area a{color:var(--coral);font-weight:600;text-decoration:none}
+
+.join{background:linear-gradient(180deg,var(--bg),light-dark(#fff3ec,#1f1418))}
+.ways{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:2px solid var(--ink);margin-top:34px}
+.way{padding:26px 24px 26px 0;border-bottom:1px solid var(--line)}
+.way b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:34px;color:var(--coral);margin-bottom:6px}
+.way p{margin:0;color:var(--muted)}
+
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:16px;align-items:start}
+.dot{width:20px;height:20px;border-radius:50%;border:3px solid var(--coral);margin-top:4px}
+.steps li.now .dot{background:var(--coral)}
+.steps b{display:block}
+.steps span{color:var(--muted);font-size:15px}
+
+footer{background:var(--deep);color:#bcb0b8;font-size:14px;padding:34px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer strong{color:#fff;font-weight:600}
+@media(min-width:900px){
+  .hero .wrap{padding-top:64px;padding-bottom:0}
+  .hero h1{font-size:clamp(56px,6.4vw,84px)}
+  .hero svg{position:relative;margin-top:-220px;pointer-events:none}
+  .hero .lp{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.sun{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(60px)}to{transform:none}}}
 </style>
 </head>
 <body>
-<div class="draft">Draft, not public. Links and giving are placeholders.</div>
+<div class="draft">Draft preview, not public yet. Giving and links are placeholders.</div>
 
-<header>
-  <h1>Praying and working toward<br>revival in Los Angeles</h1>
-  <p>Jesus is the center and the goal. I'm pursuing Him, and asking for a fresh awakening
-  that starts here in Southern California and spreads across America.</p>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Ivan Kovalenko Ministries · Los Angeles</p>
+    <h1>Lord, do it again <em>in Los Angeles.</em></h1>
+    <p class="lead">Jesus is the center and the goal. I'm pursuing Him and praying for an awakening that starts in Southern California and spreads across America.</p>
+    <div class="btns">
+      <a class="btn b-dark" href="#join">Carry the vision</a>
+      <a class="btn b-line" href="#vision">Read the vision</a>
+    </div>
+  </div>
+  <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/>
+        <stop offset=".45" stop-color="#ffc94a" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#ffc94a" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <g class="sun">
+      <circle cx="1040" cy="250" r="260" fill="url(#glow)"/>
+      <circle cx="1040" cy="250" r="96" fill="#ffe27a"/>
+      <g stroke="#ffe27a" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <line x1="1040" y1="120" x2="1040" y2="40"/><line x1="950" y1="160" x2="890" y2="100"/><line x1="1130" y1="160" x2="1190" y2="100"/>
+        <line x1="905" y1="230" x2="820" y2="210"/><line x1="1175" y1="230" x2="1260" y2="210"/>
+      </g>
+    </g>
+    <!-- far hills -->
+    <path d="M0 300 C180 250 300 270 460 240 C620 210 760 260 900 250 C1080 236 1240 200 1440 240 V420 H0Z" fill="#c9304a" opacity=".75"/>
+    <!-- skyline -->
+    <g fill="#8e1f3f">
+      <rect x="560" y="210" width="44" height="160"/><rect x="612" y="170" width="38" height="200"/>
+      <rect x="656" y="150" width="52" height="220"/><rect x="664" y="132" width="36" height="18"/>
+      <rect x="716" y="190" width="40" height="180"/><rect x="762" y="120" width="56" height="250"/>
+      <path d="M770 120 L790 92 L810 120Z"/>
+      <rect x="826" y="176" width="44" height="194"/><rect x="876" y="200" width="34" height="170"/>
+      <rect x="916" y="230" width="48" height="140"/><rect x="500" y="246" width="54" height="124"/>
+    </g>
+    <!-- near ground -->
+    <path d="M0 350 C240 320 420 340 640 330 C900 318 1120 344 1440 322 V420 H0Z" fill="#5a1430"/>
+    <!-- palms -->
+    <g fill="none" stroke="#3a0d22" stroke-width="6" stroke-linecap="round">
+      <path class="lp" d="M200 400 C204 330 214 270 226 200"/><path class="lp" d="M290 400 C292 340 300 290 312 236"/>
+      <path d="M1250 400 C1246 330 1238 280 1224 214"/><path d="M1330 400 C1330 350 1326 310 1318 262"/>
+    </g>
+    <g fill="#3a0d22">
+      <path class="lp" d="M226 200 c-30 -6 -58 6 -76 26 c26 -12 50 -14 76 -26Z M226 200 c26 -10 58 -4 78 16 c-28 -8 -52 -8 -78 -16Z M226 200 c-10 -26 -34 -40 -60 -40 c22 10 40 22 60 40Z M226 200 c8 -26 30 -42 58 -44 c-22 12 -40 26 -58 44Z"/>
+      <path class="lp" d="M312 236 c-28 -4 -52 8 -66 26 c22 -12 44 -14 66 -26Z M312 236 c24 -8 52 -2 68 16 c-24 -8 -46 -8 -68 -16Z M312 236 c-6 -22 -26 -34 -50 -34 c20 8 34 18 50 34Z M312 236 c8 -22 28 -36 52 -36 c-20 10 -36 22 -52 36Z"/>
+      <path d="M1224 214 c-30 -6 -58 6 -76 26 c26 -12 50 -14 76 -26Z M1224 214 c26 -10 58 -4 78 16 c-28 -8 -52 -8 -78 -16Z M1224 214 c-10 -26 -34 -40 -60 -40 c22 10 40 22 60 40Z M1224 214 c8 -26 30 -42 58 -44 c-22 12 -40 26 -58 44Z"/>
+      <path d="M1318 262 c-26 -4 -48 8 -60 24 c20 -10 40 -12 60 -24Z M1318 262 c22 -8 48 -2 62 14 c-22 -6 -42 -8 -62 -14Z M1318 262 c-6 -20 -24 -32 -46 -32 c18 8 32 18 46 32Z M1318 262 c8 -20 26 -32 48 -32 c-18 8 -34 20 -48 32Z"/>
+    </g>
+    <path d="M0 388 C360 372 720 396 1080 382 C1260 376 1360 380 1440 376 V420 H0Z" fill="var(--bg)"/>
+  </svg>
 </header>
 
-<main>
-  <section>
-    <h2>The vision</h2>
-    <p>I long to see real transformation in people's lives: people giving their hearts and
-    lives to the Lord, healthy and godly local churches, and disciples of Christ who are
-    rooted in the Word.</p>
-    <p>The First Great Awakening is a picture of what I'm praying for. It was a move of God
-    that was deeply biblical, centered on the local church, and led by the Spirit.</p>
-    <blockquote>"Lord, I have heard the report of you, and your work, O Lord, do I fear.
-    In the midst of the years revive it." (Habakkuk 3:2)</blockquote>
-  </section>
-
-  <section>
-    <h2>Where I'm serving now</h2>
-    <div class="grid">
-      <div class="card"><h3>Sharing the Word</h3><p>Evangelism and teaching: calling people to Christ and helping them grow as disciples.</p></div>
-      <div class="card"><h3>Well Done podcast</h3><p>Honest conversations about faith, Scripture, and following Jesus in everyday life. <a href="https://open.spotify.com/show/1iOLu96BVB8n6BvHDGOSKy">Listen on Spotify</a></p></div>
-      <div class="card"><h3>Revival in LA</h3><p>Prayer and outreach alongside local churches across the city.</p></div>
-      <div class="card"><h3>Social media ministry</h3><p>Building online platforms with the Jesus People Network to reach people where they are.</p></div>
+<section id="vision">
+  <div class="wrap two">
+    <h2>Real transformation, one life and one church at a time.</h2>
+    <div>
+      <p>I long to see <strong>people give their hearts and lives to the Lord</strong>, <strong>healthy and godly local churches</strong> established and strengthened, and <strong>disciples of Christ</strong> rooted in the Word.</p>
+      <p>The First Great Awakening is a picture of what I'm praying for. It was a move of God that was deeply biblical, centered on the local church, and led by the Spirit rather than by hype. Men like Jonathan Edwards preached the Word and waited on God, and He moved.</p>
+      <p>My calling within this is <strong>evangelism and teaching</strong>: calling people to Christ, then opening the Scriptures so that new believers grow strong.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section>
+<section class="verse">
+  <div class="wrap">
+    <blockquote>"O Lord, I have heard the report of you… <em>In the midst of the years revive it.</em>"</blockquote>
+    <cite>Habakkuk 3:2</cite>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Four streams, one river</h2>
+    <p style="color:var(--muted);max-width:60ch;margin:0">Each part of the work is a stream. On their own they're small. Together, by God's grace, they flow toward one thing: revival in Los Angeles.</p>
+    <svg class="flow" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="none" stroke-linecap="round" stroke-width="10">
+        <path d="M150 0 C150 90 600 70 600 150" stroke="#ffc94a"/>
+        <path d="M450 0 C450 80 600 80 600 150" stroke="#ff8a4c"/>
+        <path d="M750 0 C750 80 600 80 600 150" stroke="#ff5b3a"/>
+        <path d="M1050 0 C1050 90 600 70 600 150" stroke="#e23d4a"/>
+      </g>
+      <path d="M600 140 V170" stroke="#ff5b3a" stroke-width="26" stroke-linecap="round"/>
+    </svg>
+    <p class="river">Revival in Los Angeles, and an awakening across America</p>
+    <div class="areas">
+      <div class="area">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#ff5b3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10h12a4 4 0 0 1 4 4v22a3 3 0 0 0-3-3H8z"/><path d="M36 10H24a4 4 0 0 0-4 4v22a3 3 0 0 1 3-3h13z"/></svg>
+        <span class="sn">Stream 1</span><h3>Sharing the Word</h3><p>Preaching, teaching and evangelism, calling people to Christ and helping them grow as disciples.</p>
+      </div>
+      <div class="area">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#ff5b3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="6" width="12" height="20" rx="6"/><path d="M10 22a12 12 0 0 0 24 0M22 34v5M16 39h12"/></svg>
+        <span class="sn">Stream 2</span><h3>Well Done podcast</h3><p>Honest conversations about faith, Scripture and following Jesus in everyday life. <a href="https://open.spotify.com/show/1iOLu96BVB8n6BvHDGOSKy">Listen →</a></p>
+      </div>
+      <div class="area">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#ff5b3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38h32M10 38V22l12-10 12 10v16"/><path d="M22 4v8M18 7h8M18 38v-8h8v8"/></svg>
+        <span class="sn">Stream 3</span><h3>Prayer and the local church</h3><p>Praying for the city and serving alongside healthy, godly local churches.</p>
+      </div>
+      <div class="area">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#ff5b3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="22" r="5"/><circle cx="32" cy="11" r="5"/><circle cx="32" cy="33" r="5"/><path d="M16.5 19.5l11-6M16.5 24.5l11 6"/></svg>
+        <span class="sn">Stream 4</span><h3>Social media ministry</h3><p>Building online platforms with the Jesus People Network to reach people where they are.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div class="wrap">
     <h2>Carry the vision with me</h2>
-    <p>Partnering in this isn't about supporting a person. It's about carrying the vision
-    together. Here are a few ways to join:</p>
-    <div class="grid">
-      <div class="card"><h3>Pray</h3><p>Join the prayer partners who get regular updates and prayer requests.</p></div>
-      <div class="card"><h3>Give</h3><p>Monthly or one-time gifts toward the ministry in LA.</p></div>
-      <div class="card"><h3>Stay close</h3><p>Follow the updates feed, or join the Signal group.</p></div>
+    <p style="color:var(--muted);max-width:60ch;margin:0">Your prayer and giving are streams too. Partnering isn't about supporting a person. It's about carrying the vision together, in prayer, in giving, and in staying close to what God is doing.</p>
+    <div class="ways">
+      <div class="way"><b>Pray</b><p>Get regular updates and prayer requests as a prayer partner.</p></div>
+      <div class="way"><b>Give</b><p>Monthly or one-time gifts that keep every stream flowing, or give to one stream in particular.</p></div>
+      <div class="way"><b>Stay close</b><p>Follow the updates feed on your phone, or join the Signal group.</p></div>
     </div>
-    <p>
-      <a class="btn primary soon" href="#">Give (coming soon)</a>
-      <a class="btn ghost soon" href="#">Join the Signal group</a>
-      <a class="btn ghost soon" href="#">Read updates</a>
-    </p>
-  </section>
-</main>
+    <div class="btns" style="margin-top:34px">
+      <a class="btn b-coral" href="#join">Give<span class="tag">soon</span></a>
+      <a class="btn b-ghost" href="#join">Join the Signal group<span class="tag">soon</span></a>
+      <a class="btn b-ghost" href="#join">Read updates<span class="tag">soon</span></a>
+    </div>
 
-<footer>Ivan Kovalenko Ministries · Los Angeles, CA</footer>
+    <ol class="steps">
+      <li class="now"><span class="dot"></span><div><b>Now: praying and preparing</b><span>Shaping the vision and setting up the right foundation.</span></div></li>
+      <li><span class="dot"></span><div><b>Next: prayer partners and updates</b><span>Weekly updates and a Signal group for those who want to walk with me.</span></div></li>
+      <li><span class="dot"></span><div><b>Then: monthly partners</b><span>Giving opens once the legal and accountability structure is in place.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span><strong>Ivan Kovalenko Ministries</strong> · Los Angeles, California</span><span>Jesus is the center and the goal.</span></div>
+</footer>
 </body>
 </html>
