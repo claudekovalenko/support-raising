@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Ivan Kovalenko Ministries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ivan Kovalenko Ministries · Admin</a>
+    <nav data-ok hidden>
+      <a href="#listening">From prayer</a>
+      <a href="#community">Community</a>
+      <a href="#requests">Requests</a>
+      <a href="#partners">Partners</a>
+      <a href="#updates">Updates</a>
+      <a href="#prayer">Prayer requests</a>
+      <a href="/account">Partner home</a>
+      <a href="/auth/logout">Sign out</a>
+    </nav>
+  </div>
+</header>
+
+<div class="gate wrap" data-gate hidden>
+  <h1>Admin</h1>
+  <p data-gate-msg>Please sign in with an admin Google account.</p>
+  <a class="btn coral" href="/auth/login">Sign in with Google</a>
+</div>
+
+<main class="wrap" data-ok hidden>
+  <section>
+    <h2>Overview</h2>
+    <div class="stats" data-stats></div>
+  </section>
+
+  <section id="listening">
+    <h2>From prayer</h2>
+    <p class="intro">Write down what you sense the Lord putting on your heart, with the Scripture it rests on. It stays private until you share it; partners can then pray over it and respond. As it unfolds, add a dated note ("Met with two pastors about this…") and move it along as it's confirmed, or set it aside.</p>
+    <details class="card" data-new-leading>
+      <summary class="btn coral" style="display:inline-flex">Write down something from prayer</summary>
+      <form data-leading-form style="margin-top:16px">
+        <label>A short title<input type="text" name="title" required maxlength="160" placeholder="e.g. A night of prayer with churches in the valley"></label>
+        <label>What I sensed<textarea name="sensed" maxlength="20000" placeholder="What came to mind in prayer or in the Word, and when."></textarea></label>
+        <label>Scripture <small>(what it rests on, or what you're weighing it against)</small><textarea name="scripture" maxlength="2000" style="min-height:70px"></textarea></label>
+        <div class="grid2">
+          <label>Where it is<select name="status"><option value="praying">Praying over it</option><option value="confirmed">Confirmed</option><option value="acting">Acting on it</option><option value="set-aside">Set aside</option></select></label>
+          <label class="check" style="align-self:end"><input type="checkbox" name="shared"> Share with partners so they can pray and respond</label>
+        </div>
+        <div class="row"><button class="btn" type="submit">Save</button><p class="status" role="status"></p></div>
+      </form>
+    </details>
+    <div data-leadings></div>
+  </section>
+
+  <section id="community">
+    <h2>Community</h2>
+    <p class="intro">What partners are sharing with one another. Post here yourself from <a href="/account#together">your partner home</a>; your posts are marked with your name. Hide anything that isn't right for the group: hidden posts disappear for partners but stay here.</p>
+    <div data-community></div>
+  </section>
+
+  <section id="requests">
+    <h2>Requests to join</h2>
+    <p class="intro">People who signed in with Google but aren't partners yet.</p>
+    <div data-pending></div>
+  </section>
+
+  <section id="partners">
+    <h2>Partners</h2>
+    <form class="card" data-add-form>
+      <h3>Add a partner</h3>
+      <p class="hint" style="margin:0">Use the email of the Google account they'll sign in with.</p>
+      <div class="grid2">
+        <label>Email<input type="email" name="email" required maxlength="254"></label>
+        <label>Name <small>(optional)</small><input type="text" name="name" maxlength="80"></label>
+      </div>
+      <div class="row"><button class="btn" type="submit">Add</button><p class="status" role="status"></p></div>
+    </form>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Partner</th><th>Partnering</th><th>Reach by</th><th>Last signed in</th><th></th></tr></thead>
+      <tbody data-members></tbody>
+    </table></div>
+  </section>
+
+  <section id="updates">
+    <h2>Updates</h2>
+    <details class="card">
+      <summary class="btn coral" style="display:inline-flex">Write an update</summary>
+      <div data-new-update style="margin-top:16px"></div>
+    </details>
+    <div data-updates></div>
+  </section>
+
+  <section id="prayer">
+    <h2>Prayer requests</h2>
+    <div data-prayer></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span><strong>Ivan Kovalenko Ministries</strong> · Los Angeles, California</span><span>Jesus is the center and the goal.</span></div>
+</footer>
+<script src="/app.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

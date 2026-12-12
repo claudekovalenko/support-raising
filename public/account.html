@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Partner home · Ivan Kovalenko Ministries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Ivan Kovalenko Ministries</a>
+    <nav data-signed-in hidden>
+      <a href="#listening">From prayer</a>
+      <a href="#together">Together</a>
+      <a href="/#partners">Updates</a>
+      <a href="#pray">Prayer requests</a>
+      <a href="#partnering">My details</a>
+      <a href="/admin" data-admin hidden>Admin</a>
+      <a href="/auth/logout">Sign out</a>
+    </nav>
+  </div>
+</header>
+
+<div class="gate wrap" data-signed-out hidden>
+  <h1>Partner home</h1>
+  <p>This is where partners seek the Lord together: we pray over what He's putting on our hearts, share what He's doing, and carry one another's burdens. Please sign in with your Google account.</p>
+  <a class="btn coral" href="/auth/login">Sign in with Google</a>
+</div>
+
+<div data-signed-in hidden>
+  <div class="hello">
+    <div class="wrap">
+      <h1>Welcome, <em data-name></em></h1>
+      <p>Thank you for carrying the vision with me. Before it's a plan, I want it to be something we've received from the Lord together, in prayer and in His Word. And I want us to be a community: praying for one another, sharing what God is doing, and spurring one another on.</p>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="listening">
+      <h2>From prayer</h2>
+      <p class="intro">Ideas I believe the Lord may be putting on my heart. I hold them loosely until they're confirmed: weighed against Scripture, prayed through, and tested with the local church. Would you pray over them with me and tell me what you sense? <cite>"Test everything; hold fast what is good." 1 Thessalonians 5:21</cite></p>
+      <div data-leadings><p class="muted">Loading…</p></div>
+    </section>
+
+    <section id="together">
+      <h2>Together</h2>
+      <p class="intro">A place for partners to share with one another: what God is doing, what you need prayer for, or something you sense He's saying. Pray for each other and encourage one another. <cite>"Bear one another's burdens." Galatians 6:2</cite></p>
+      <form class="card" data-post-form>
+        <label>Share with the partners
+          <select name="kind">
+            <option value="prayer">A prayer need</option>
+            <option value="praise">A praise report: what God is doing</option>
+            <option value="word">Something I sense from the Lord, or a Scripture</option>
+          </select>
+        </label>
+        <label><span class="hint">Other partners will see this with your first name and last initial. For anything private, send it to me as a prayer request below instead.</span><textarea name="body" required maxlength="2000"></textarea></label>
+        <div class="row"><button class="btn coral" type="submit">Share</button><p class="status" role="status"></p></div>
+      </form>
+      <div data-posts></div>
+      <div class="card" data-people-box>
+        <h3>Carrying this together</h3>
+        <p class="hint" style="margin:0 0 10px">Partners who chose to be listed. You can add yourself under "How you're partnering".</p>
+        <ul class="people" data-people></ul>
+      </div>
+    </section>
+
+    <section id="pray">
+      <h2>Send me a private prayer request</h2>
+      <p class="intro">Only I will see it. I'd count it a privilege to pray for you.</p>
+      <form class="card" data-prayer-form>
+        <label>What can I pray for?<textarea name="body" required maxlength="2000"></textarea></label>
+        <div class="row"><button class="btn coral" type="submit">Send</button><p class="status" role="status"></p></div>
+      </form>
+      <div data-my-prayer></div>
+    </section>
+
+    <section id="partnering">
+      <h2>How you're partnering</h2>
+      <p class="intro">This helps me know how to thank you, pray for you and keep you in the loop. Giving isn't open yet; anything you note here is just an intention, not a payment.</p>
+      <form class="card" data-account-form>
+        <div class="grid2">
+          <label>Your name<input type="text" name="name" required maxlength="80" autocomplete="name"></label>
+          <label>Mobile number <small>(only if you'd like texts)</small><input type="tel" name="phone" maxlength="30" autocomplete="tel"></label>
+        </div>
+        <div class="grid2">
+          <fieldset>
+            <legend>I'd like to</legend>
+            <label class="check"><input type="checkbox" name="pray"> Pray regularly for the work</label>
+            <label class="check"><input type="checkbox" name="give_monthly"> Give monthly when giving opens</label>
+            <label data-amount hidden>About how much each month? <small>(US dollars, optional)</small><input type="number" name="monthly_amount" min="0" step="1" inputmode="numeric"></label>
+            <label class="check"><input type="checkbox" name="give_one_time"> Give a one-time gift</label>
+            <label>My church, if it might partner too <small>(optional)</small><input type="text" name="church" maxlength="120"></label>
+          </fieldset>
+          <fieldset>
+            <legend>How should I reach you?</legend>
+            <label class="check"><input type="checkbox" name="hear_email"> <span>Email (<span data-email></span>)</span></label>
+            <label class="check"><input type="checkbox" name="hear_text"> Text message</label>
+            <label class="check"><input type="checkbox" name="hear_signal"> The Signal group</label>
+          </fieldset>
+        </div>
+        <fieldset>
+          <legend>In the community</legend>
+          <label class="check"><input type="checkbox" name="show_in_community"> List me under "Carrying this together" so other partners know who's praying with them</label>
+          <label>A short line about you <small>(optional, e.g. "Pasadena · Grace Church · praying for students")</small><input type="text" name="about" maxlength="120"></label>
+        </fieldset>
+        <div class="row"><button class="btn" type="submit">Save</button><p class="status" role="status"></p></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap"><span><strong>Ivan Kovalenko Ministries</strong> · Los Angeles, California</span><span>Jesus is the center and the goal.</span></div>
+</footer>
+<script src="/app.js"></script>
+<script src="/account.js"></script>
+</body>
+</html>

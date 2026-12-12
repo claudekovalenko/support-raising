@@ -1,9 +1,10 @@
 // GET /auth/callback — Google sends the partner back here after they choose an account.
 import {
   config, ConfigError, configErrorResponse, unsign, sign, getCookie, cookie, clearCookie,
-  redirect, verifyIdToken, isMember, normalizeEmail,
+  redirect, verifyIdToken, normalizeEmail,
   OAUTH_COOKIE, SESSION_COOKIE, SESSION_TTL_SECONDS,
 } from "../../lib/auth.js";
+import { resolveSignIn } from "../../lib/members.js";
 
 const back = (status) => `/?signin=${status}#partners`;
 
@@ -50,9 +51,19 @@ export async function onRequestGet({ request, env }) {
   }
 
   const email = normalizeEmail(claims.email);
-  if (!(await isMember(env, email))) {
-    // Signed in with Google, but not on the partner list (yet). No session is created.
-    return redirect(back("not-approved"), [clearPending, clearCookie(SESSION_COOKIE)]);
+  const fullName = String(claims.name || claims.given_name || "").slice(0, 80);
+  let status;
+  try {
+    status = await resolveSignIn(env, { email, name: fullName });
+  } catch (e) {
+    if (e instanceof ConfigError) return configErrorResponse(e);
+    throw e;
+  }
+  if (status !== "approved") {
+    // Signed in with Google, but not an approved partner (yet). No session is created.
+    // New people are saved as a "pending" request that the admin can approve.
+    const msg = status === "pending" ? "pending" : "not-approved";
+    return redirect(back(msg), [clearPending, clearCookie(SESSION_COOKIE)]);
   }
 
   const now = Math.floor(Date.now() / 1000);

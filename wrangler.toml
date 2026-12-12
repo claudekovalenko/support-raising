@@ -1,14 +1,16 @@
 # Cloudflare Pages project for the partner page.
-# Secrets (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET, MEMBER_EMAILS) are NOT
+# Secrets (GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, SESSION_SECRET, ADMIN_EMAILS, MEMBER_EMAILS) are NOT
 # kept here: set them with `npx wrangler pages secret put NAME --project-name support-raising`
 # or in the Cloudflare dashboard. For local development copy .dev.vars.example to .dev.vars.
 name = "support-raising"
 pages_build_output_dir = "public"
 compatibility_date = "2026-11-01"
 
-# Optional: keep the member list in Workers KV instead of (or as well as) MEMBER_EMAILS.
-# Create a namespace, put its id below, uncomment, and add one key per member email
-# (any value), e.g. `npx wrangler kv key put --namespace-id <id> "partner@example.com" "1"`.
-# [[kv_namespaces]]
-# binding = "MEMBERS"
-# id = "<your KV namespace id>"
+# The partner database (partners, updates, prayer requests, ideas from prayer).
+# Create it once with `npx wrangler d1 create support-raising` and paste the
+# database_id it prints below. Tables are created by the files in migrations/.
+[[d1_databases]]
+binding = "DB"
+database_name = "support-raising"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"

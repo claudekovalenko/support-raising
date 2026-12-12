@@ -15,6 +15,7 @@ export function startMockGoogle(port = 0) {
   const jwk = { ...publicKey.export({ format: "jwk" }), kid, alg: "RS256", use: "sig" };
   const codes = new Map();
   const tokenRequests = [];
+  let nextUser = {};
 
   function idToken(claims) {
     const header = b64url(JSON.stringify({ alg: "RS256", kid, typ: "JWT" }));
@@ -30,6 +31,12 @@ export function startMockGoogle(port = 0) {
       res.end(typeof body === "string" ? body : JSON.stringify(body));
     };
 
+    // Test-only control: choose who "signs in" next when a real browser can't add query params.
+    if (url.pathname === "/_test/login-as") {
+      nextUser = { email: url.searchParams.get("email"), name: url.searchParams.get("name") || "Test Partner" };
+      return send(200, { ok: true });
+    }
+
     if (url.pathname === "/authorize") {
       // The test adds test_email / test_name / test_tamper to choose who "signs in".
       const p = url.searchParams;
@@ -39,8 +46,8 @@ export function startMockGoogle(port = 0) {
         redirectUri: p.get("redirect_uri"),
         challenge: p.get("code_challenge"),
         nonce: p.get("nonce"),
-        email: p.get("test_email") || "partner@example.com",
-        name: p.get("test_name") || "Test Partner",
+        email: p.get("test_email") || nextUser.email || "partner@example.com",
+        name: p.get("test_name") || nextUser.name || "Test Partner",
         tamper: p.get("test_tamper") || "",
       });
       const back = new URL(p.get("redirect_uri"));

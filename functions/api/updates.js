@@ -1,16 +1,14 @@
-// GET /api/updates — partner-only updates. The content never reaches the browser
-// unless the request carries a valid session for an approved member.
-import { currentMember, json, ConfigError, configErrorResponse } from "../../lib/auth.js";
-import updates from "../../content/updates.js";
+// GET /api/updates — published updates, partners only.
+import { json } from "../../lib/auth.js";
+import { db } from "../../lib/members.js";
+import { route, paragraphs, lines } from "../../lib/api.js";
 
-export async function onRequestGet({ request, env }) {
-  try {
-    const member = await currentMember(request, env);
-    if (!member) return json({ error: "not_signed_in" }, 401);
-    const sorted = [...updates].sort((a, b) => (a.date < b.date ? 1 : -1));
-    return json({ member: { name: member.name }, updates: sorted });
-  } catch (e) {
-    if (e instanceof ConfigError) return configErrorResponse(e);
-    throw e;
-  }
-}
+export const onRequestGet = route(async ({ env, member }) => {
+  const { results } = await db(env)
+    .prepare("SELECT id, date, title, body, prayer FROM updates WHERE published = 1 ORDER BY date DESC, id DESC LIMIT 50")
+    .all();
+  return json({
+    member: { name: member.name, isAdmin: member.isAdmin },
+    updates: results.map((u) => ({ id: u.id, date: u.date, title: u.title, body: paragraphs(u.body), prayer: lines(u.prayer) })),
+  });
+});

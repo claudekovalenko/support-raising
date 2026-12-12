@@ -79,7 +79,9 @@ all things. To him be glory forever."* (Romans 11:36)
 | Updates feed | Updates live **on the site, behind sign-in**. Partners get a short text or email preview with a personal link that signs them in and opens the full update (built in `support-raising-manager`). They can install the site on their phone as an app (PWA) |
 | Signal | The group **already exists**. Each update gets a short preview there that links back to the site, and its invite link goes on the site |
 | Email | The same updates go out by email (the `support-updates` repo already does this weekly) |
-| Partner accounts | Partners sign in with an emailed link (no password) to manage their gift and how they hear from me |
+| Partner accounts | Partners sign in with Google (no password) to a partner home where they note how they partner and how they hear from me. Built in this repo; see README |
+| Listening together | **From prayer**: I write down ideas I believe the Lord may be putting on my heart, with the Scripture they rest on. They stay private until I share them. Partners pray over them and tell me what they sense, and I add notes as each one is tested and confirmed (or set aside). *"Test everything; hold fast what is good."* (1 Thessalonians 5:21) |
+| Community | **Together**: partners share praise reports, prayer needs and what they sense from the Lord, and pray for and encourage one another. They can choose to be listed so they know who's carrying this with them. I can hide anything that isn't right for the group |
 | Connect to the ministry site | Linked from ivankovalenko.com (see "How it all connects" below) |
 
 **Good news:** the `support-raising-manager` repo already has most of this built: a giving page

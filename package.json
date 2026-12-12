@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler pages dev",
+    "dev": "wrangler d1 migrations apply DB --local && wrangler pages dev",
     "test": "node tests/e2e.mjs",
-    "deploy": "wrangler pages deploy"
+    "deploy": "wrangler d1 migrations apply DB --remote && wrangler pages deploy"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"
