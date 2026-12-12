@@ -2,6 +2,9 @@
 
 > Status: **planning, not live.** Nothing here is public yet. This is a working plan and
 > a statement of hope that I'll keep refining as the timing becomes clear.
+>
+> Part of **Ivan Kovalenko Ministries** (ivankovalenko.com, repo `ivan-kovalenko-website`),
+> which also stays hidden behind its "Coming soon" page for now.
 
 ## 1. The heart behind it
 
@@ -33,7 +36,7 @@ praying for it, giving to it, and joining in where God leads them.
 
 | Area | What it is | What support makes possible |
 |---|---|---|
-| **Podcast** | A podcast I'm building now | Equipment, hosting, editing time |
+| **Podcast** | *Well Done*, on Spotify and Apple Podcasts | Equipment, hosting, editing time |
 | **Sharing the Word** | Preaching, teaching, and evangelism in LA | Time freed up for ministry, travel, materials |
 | **Revival in LA** | Prayer, gatherings, and work alongside local churches | Gatherings, outreach, hospitality |
 | **Social media ministry** | Building platforms for the **Jesus People Network** and related projects | Tools, design, content creation |
@@ -57,12 +60,30 @@ praying for it, giving to it, and joining in where God leads them.
 | Signal | Each update is also posted to my Signal group. An invite link to join the group goes on the site |
 | Email | The same updates go out by email (the `support-updates` repo already does this weekly) |
 | Partner accounts | Partners sign in with an emailed link (no password) to manage their gift and how they hear from me |
-| Connect to the ministry site | Eventually linked from (or living on) the main ministry website |
+| Connect to the ministry site | Linked from ivankovalenko.com (see "How it all connects" below) |
 
 **Good news:** the `support-raising-manager` repo already has most of this built: a giving page
 (Stripe), partner accounts, an updates feed that can be installed on a phone, "share to Signal"
 on each update, supporter tracking, and finances. The plan is to **reuse it as the engine**,
 with this repo holding the vision, the content, and the decisions.
+
+### How it all connects
+
+Everything sits under **Ivan Kovalenko Ministries**:
+
+| Piece | Repo | Role | Status |
+|---|---|---|---|
+| Ministry and podcast site | `ivan-kovalenko-website` | Front door: about, podcast, beliefs | Hidden (the `PRIVATE` file shows "Coming soon") |
+| Partner page | `support-raising` (this repo) | The vision, plus "carry it with me" | Draft |
+| Giving, accounts, updates feed | `support-raising-manager` | Engine: giving, partners, phone app (PWA), Signal sharing | Built, not launched |
+| Weekly updates | `support-updates` | Journal turned into weekly email and Signal updates | Running in draft mode |
+
+**To connect them at launch:**
+1. Host the partner page and engine at a subdomain such as `partners.ivankovalenko.com`.
+2. In `ivan-kovalenko-website/config.js`, set `givingUrl` to that address. This turns on its
+   "Support the ministry" box.
+3. Point the engine's updates feed and the `support-updates` emails at the same partner list.
+4. Delete the `PRIVATE` file on the ministry site when the timing is right.
 
 ## 6. Legal and financial steps (do these before taking gifts)
 
@@ -99,11 +120,11 @@ Then:
 
 ## 8. Open questions
 
-- [ ] Ministry name (the voice note said "Kubernetes Ministries", which is probably a dictation slip)
-- [ ] Domain name
+- [x] Ministry name: Ivan Kovalenko Ministries · domain ivankovalenko.com
+- [ ] Subdomain for the partner page (for example `partners.ivankovalenko.com`)
 - [ ] Monthly support goal
 - [ ] Fiscal sponsor (church or ministry) or my own nonprofit?
-- [ ] Podcast name and link
+- [x] Podcast: *Well Done*
 - [ ] Signal group invite link
 - [ ] Jesus People Network: what's the relationship, and should it be named on the site?
 - [ ] What should the site say about me, and how much (given the "not an authority yet" timing)?
