@@ -56,6 +56,12 @@ jobs:
           cache: npm
       - if: steps.ready.outputs.ok == 'true'
         run: npm ci
+      # First deploy only: create the Cloudflare Pages project (does nothing if it exists).
+      - if: steps.ready.outputs.ok == 'true'
+        run: |
+          if ! npx wrangler pages project list 2>/dev/null | grep -qw support-raising; then
+            npx wrangler pages project create support-raising --production-branch "${{ github.ref_name }}"
+          fi
       # Create or update the database tables (files in migrations/), then publish
       # public/ (the pages) plus functions/ (sign-in, partner home, admin and community).
       - if: steps.ready.outputs.ok == 'true'
