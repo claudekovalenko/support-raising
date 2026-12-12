@@ -36,7 +36,11 @@ praying for it, giving to it, and joining in where God leads them.
 
 Think of everything as **streams flowing toward one river: revival in Los Angeles**, then an
 awakening across America. Each ministry area is a stream. Each way of supporting is a stream
-that feeds them. No stream is the goal by itself. Jesus is the goal, and revival is the river.
+that feeds them.
+
+**Jesus is the source and the goal.** Every stream rises from Him, and the river flows back
+to Him. Revival is not the end in itself; He is. *"For from him and through him and to him are
+all things. To him be glory forever."* (Romans 11:36)
 
 ```
  Prayer · Monthly · One-time · Churches · Designated   ← streams of support
@@ -44,6 +48,8 @@ that feeds them. No stream is the goal by itself. Jesus is the goal, and revival
    Word · Podcast · Prayer & local church · Social media   ← streams of ministry
                      │
           Revival in LA → Awakening in America
+                     │
+                   Jesus   ← the goal (and the source of it all)
 ```
 
 ### Ministry streams (what support goes toward)
