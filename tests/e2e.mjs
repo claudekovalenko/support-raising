@@ -96,8 +96,8 @@ async function call(method, p, { cookie, body, origin = site } = {}) {
 }
 
 // Signs in and returns a cookie header value (or null if no session was given).
-async function sessionFor(email, name) {
-  const login = await get("/auth/login");
+async function sessionFor(email, name, loginQuery = "") {
+  const login = await get("/auth/login" + loginQuery);
   const pending = setCookies(login).ikm_oauth;
   const to = new URL(login.headers.get("location"));
   to.searchParams.set("test_email", email);
@@ -199,7 +199,7 @@ try {
     const before = google.tokenRequests.length;
     const { callback } = await signIn(MEMBER);
     assert.equal(callback.status, 302);
-    assert.equal(callback.headers.get("location"), "/?signin=welcome#partners");
+    assert.equal(callback.headers.get("location"), "/community?signin=welcome");
     const tr = google.tokenRequests[before];
     assert.equal(tr.client_secret, CLIENT_SECRET);
     assert.ok(tr.code_verifier?.length >= 43);
@@ -230,7 +230,7 @@ try {
 
   await test("member emails match case-insensitively", async () => {
     const { callback } = await signIn(MEMBER_UPPER);
-    assert.equal(callback.headers.get("location"), "/?signin=welcome#partners");
+    assert.equal(callback.headers.get("location"), "/community?signin=welcome");
     const c = setCookies(callback).ikm_session;
     const me = await get("/auth/me", { cookie: `ikm_session=${c.value}` });
     assert.equal((await me.json()).member.email, "second.partner@example.com");
@@ -248,11 +248,11 @@ try {
   await test("a new person's sign-in becomes a pending request with no session", async () => {
     const { callback } = await signIn(OUTSIDER);
     assert.equal(callback.status, 302);
-    assert.equal(callback.headers.get("location"), "/?signin=pending#partners");
+    assert.equal(callback.headers.get("location"), "/community?signin=pending");
     const c = setCookies(callback).ikm_session;
     assert.ok(!c || c.value === "", "no session for non-members");
     assert.equal((await get("/auth/me", { cookie: c ? `ikm_session=${c.value}` : "" })).status, 401);
-    const html = await (await get("/")).text();
+    const html = await (await get("/community")).text();
     assert.match(html, /I've got your request to join/);
   });
 
@@ -270,7 +270,7 @@ try {
   await test("ID tokens with a bad audience, nonce, signature or unverified email are rejected", async () => {
     for (const tamper of ["aud", "nonce", "signature", "unverified"]) {
       const { callback } = await signIn(MEMBER, { tamper });
-      assert.equal(callback.headers.get("location"), "/?signin=error#partners", tamper);
+      assert.equal(callback.headers.get("location"), "/community?signin=error", tamper);
       assert.ok(!setCookies(callback).ikm_session?.value, `no session with tampered ${tamper}`);
     }
   });
@@ -278,7 +278,7 @@ try {
   await test("a cancelled Google sign-in returns to the page", async () => {
     const r = await get("/auth/callback?error=access_denied&state=x");
     assert.equal(r.status, 302);
-    assert.equal(r.headers.get("location"), "/?signin=cancelled#partners");
+    assert.equal(r.headers.get("location"), "/community?signin=cancelled");
   });
 
   // ---------- backend: admin, partner home, from prayer ----------
@@ -286,7 +286,7 @@ try {
   const partner = { cookie: session };
 
   await test("ADMIN_EMAILS can open the admin API; partners and signed-out visitors cannot", async () => {
-    assert.equal(admin.location, "/?signin=welcome#partners");
+    assert.equal(admin.location, "/community?signin=welcome");
     const me = await call("GET", "/auth/me", { cookie: admin.cookie });
     assert.equal(me.data.member.isAdmin, true);
     for (const p of ["/api/admin/overview", "/api/admin/members", "/api/admin/updates", "/api/admin/leadings", "/api/admin/prayer"]) {
@@ -308,10 +308,10 @@ try {
     const req = data.members.find((m) => m.email === OUTSIDER);
     assert.equal(req.status, "pending");
     const again = await sessionFor(OUTSIDER);
-    assert.equal(again.location, "/?signin=pending#partners", "still pending until approved");
+    assert.equal(again.location, "/community?signin=pending", "still pending until approved");
     assert.equal((await call("PUT", `/api/admin/members/${req.id}`, { cookie: admin.cookie, body: { status: "approved" } })).status, 200);
     const now = await sessionFor(OUTSIDER);
-    assert.equal(now.location, "/?signin=welcome#partners");
+    assert.equal(now.location, "/community?signin=welcome");
     assert.equal((await call("GET", "/api/updates", { cookie: now.cookie })).status, 200);
   });
 
@@ -325,7 +325,7 @@ try {
     assert.equal((await call("GET", "/api/updates", { cookie: live.cookie })).status, 200);
     await call("PUT", `/api/admin/members/${m.id}`, { cookie: admin.cookie, body: { status: "declined" } });
     assert.equal((await call("GET", "/api/updates", { cookie: live.cookie })).status, 401);
-    assert.equal((await sessionFor("third@example.com")).location, "/?signin=not-approved#partners");
+    assert.equal((await sessionFor("third@example.com")).location, "/community?signin=not-approved");
     assert.equal((await call("DELETE", `/api/admin/members/${m.id}`, { cookie: admin.cookie })).status, 200);
     assert.equal((await call("GET", "/auth/me", { cookie: live.cookie })).status, 401);
   });
@@ -333,7 +333,7 @@ try {
   await test("admin can add a partner by email before they ever sign in", async () => {
     const r = await call("POST", "/api/admin/members", { cookie: admin.cookie, body: { email: "Added@Example.com", name: "Added Person" } });
     assert.equal(r.status, 201);
-    assert.equal((await sessionFor("added@example.com")).location, "/?signin=welcome#partners");
+    assert.equal((await sessionFor("added@example.com")).location, "/community?signin=welcome");
     const bad = await call("POST", "/api/admin/members", { cookie: admin.cookie, body: { email: "not an email" } });
     assert.equal(bad.status, 400);
   });
@@ -508,7 +508,7 @@ try {
   });
 
   await test("partner home and admin pages are served without any partner data in them", async () => {
-    for (const p of ["/account", "/admin"]) {
+    for (const p of ["/community", "/admin"]) {
       const r = await get(p);
       assert.equal(r.status, 200, p);
       const html = await r.text();
@@ -516,10 +516,90 @@ try {
     }
   });
 
+  await test("growing: the admin's invite link lets people straight in; turning it off stops it", async () => {
+    assert.equal((await call("GET", "/api/admin/invite", partner)).status, 403);
+    let inv = await call("GET", "/api/admin/invite", { cookie: admin.cookie });
+    assert.equal(inv.data.enabled, false);
+    inv = await call("POST", "/api/admin/invite", { cookie: admin.cookie, body: { action: "new" } });
+    assert.equal(inv.data.enabled, true);
+    const code = new URL(inv.data.link).searchParams.get("invite");
+    assert.equal(new URL(inv.data.link).pathname, "/community");
+
+    const a = await sessionFor("invited.one@example.com", "Invited One", `?invite=${code}`);
+    assert.equal(a.location, "/community?signin=welcome", "invite link approves new people");
+    assert.equal((await call("GET", "/api/updates", { cookie: a.cookie })).status, 200);
+
+    const bad = await sessionFor("guesser@example.com", "Guesser", "?invite=not-the-real-code-123456");
+    assert.equal(bad.location, "/community?signin=pending", "a wrong code is just a normal request");
+
+    // A pending person who later uses the link is let in; a declined one is not.
+    assert.equal((await sessionFor("guesser@example.com", "Guesser", `?invite=${code}`)).location, "/community?signin=welcome");
+    const members = (await call("GET", "/api/admin/members", { cookie: admin.cookie })).data.members;
+    const declined = await sessionFor("declined.one@example.com", "Declined One");
+    const d = (await call("GET", "/api/admin/members", { cookie: admin.cookie })).data.members.find((m) => m.email === "declined.one@example.com");
+    await call("PUT", `/api/admin/members/${d.id}`, { cookie: admin.cookie, body: { status: "declined" } });
+    assert.equal((await sessionFor("declined.one@example.com", "Declined One", `?invite=${code}`)).location, "/community?signin=not-approved");
+    assert.equal(members.find((m) => m.email === "invited.one@example.com").joined_via, "invite-link");
+
+    // New link: the old one stops working. Off: no link at all.
+    const inv2 = await call("POST", "/api/admin/invite", { cookie: admin.cookie, body: { action: "new" } });
+    assert.notEqual(new URL(inv2.data.link).searchParams.get("invite"), code);
+    assert.equal((await sessionFor("late@example.com", "Late", `?invite=${code}`)).location, "/community?signin=pending");
+    const off = await call("POST", "/api/admin/invite", { cookie: admin.cookie, body: { action: "off" } });
+    assert.equal(off.data.enabled, false);
+    const code2 = new URL(inv2.data.link).searchParams.get("invite");
+    assert.equal((await sessionFor("later@example.com", "Later", `?invite=${code2}`)).location, "/community?signin=pending");
+    const o = await call("GET", "/api/admin/overview", { cookie: admin.cookie });
+    assert.ok(o.data.overview.joined_month >= 3);
+  });
+
+  await test("growing: a partner's invite-a-friend link records who invited them; you still approve", async () => {
+    const me = (await call("GET", "/api/account", partner)).data.account;
+    const f = await sessionFor("friend.of.test@example.com", "Friend Person", `?ref=${me.id}`);
+    assert.equal(f.location, "/community?signin=pending", "friends still need approval");
+    let list = (await call("GET", "/api/admin/members", { cookie: admin.cookie })).data.members;
+    const friend = list.find((m) => m.email === "friend.of.test@example.com");
+    assert.equal(friend.invited_by, me.id);
+    assert.equal(friend.joined_via, "friend");
+    assert.equal(friend.invited_by_name, "Test Partner");
+    assert.equal(list.find((m) => m.id === me.id).invited_count, 1);
+    // A ref that isn't an approved partner is ignored.
+    await sessionFor("random.ref@example.com", "Random", "?ref=999999");
+    list = (await call("GET", "/api/admin/members", { cookie: admin.cookie })).data.members;
+    assert.equal(list.find((m) => m.email === "random.ref@example.com").invited_by, null);
+    // Junk in the login query is dropped, not passed to Google.
+    const login = await get("/auth/login?ref=abc&invite=%3Cscript%3E");
+    assert.equal(login.status, 302);
+    assert.ok(!login.headers.get("location").includes("script"));
+  });
+
+  await test("every script and stylesheet the pages load exists", async () => {
+    for (const page of ["/", "/community", "/admin"]) {
+      const html = await (await get(page)).text();
+      const refs = [...html.matchAll(/<(?:script[^>]+src|link[^>]+rel="(?:stylesheet|manifest|icon)"[^>]+href)="(\/[^"]+)"/g)].map((m) => m[1]);
+      for (const ref of refs) {
+        const r = await get(ref);
+        assert.equal(r.status, 200, `${page} loads ${ref}`);
+        const type = r.headers.get("content-type") || "";
+        if (ref.endsWith(".js")) assert.match(type, /javascript/, `${ref} is served as JavaScript`);
+        if (ref.endsWith(".css")) assert.match(type, /css/, `${ref} is served as CSS`);
+        await r.arrayBuffer();
+      }
+    }
+  });
+
+  await test("the old /account address redirects to /community, and the app can be installed", async () => {
+    const r = await get("/account");
+    assert.ok([301, 302, 308].includes(r.status));
+    assert.match(r.headers.get("location"), /\/community$/);
+    const m = await (await get("/manifest.webmanifest")).json();
+    assert.equal(m.start_url, "/community");
+  });
+
   await test("logout clears the session cookie", async () => {
     const r = await get("/auth/logout", { cookie: session });
     assert.equal(r.status, 302);
-    assert.equal(r.headers.get("location"), "/?signin=signed-out#partners");
+    assert.equal(r.headers.get("location"), "/community?signin=signed-out");
     const c = setCookies(r).ikm_session;
     assert.equal(c.value, "");
     assert.ok(c.attrs.includes("max-age=0"));

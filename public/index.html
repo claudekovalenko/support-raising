@@ -157,6 +157,7 @@ footer strong{color:#fff;font-weight:600}
     <div class="btns">
       <a class="btn b-dark" href="#join">Carry the vision</a>
       <a class="btn b-line" href="#vision">Read the vision</a>
+      <a class="btn b-line" href="/community">Join the partner community</a>
     </div>
   </div>
   <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -322,23 +323,18 @@ footer strong{color:#fff;font-weight:600}
     <div class="btns" style="margin-top:34px">
       <a class="btn b-coral" href="#join">Give<span class="tag">soon</span></a>
       <a class="btn b-ghost" href="#join">Join the Signal group</a>
-      <a class="btn b-ghost" href="#partners">Partner sign-in</a>
+      <a class="btn b-ghost" href="/community">Partner community sign-in</a>
     </div>
 
     <div class="partner" id="partners" aria-live="polite">
       <div data-state="signed-out">
-        <h3>Partner updates</h3>
-        <p>Updates, prayer requests, and the ideas I'm praying over are for partners. Sign in with your Google account to read them. If you're new, signing in sends me a request to join.</p>
-        <div class="note" data-msg="not-approved" hidden><p><strong>Thanks for signing in.</strong> That Google account isn't on the partner list yet. If you'd like to receive updates, let me know which email to add and I'll get you set up.</p></div>
-        <div class="note" data-msg="pending" hidden><p><strong>Thanks for signing in.</strong> I've got your request to join as a partner. Once I've added you, sign in again here to read updates and pray with us.</p></div>
-        <div class="note" data-msg="cancelled" hidden><p>Sign-in was cancelled. You can try again any time.</p></div>
-        <div class="note" data-msg="error" hidden><p>Something went wrong while signing in. Please try again.</p></div>
-        <div class="note" data-msg="signed-out" hidden><p>You're signed out. Thank you for praying with me.</p></div>
+        <h3>The partner community</h3>
+        <p>A place for those carrying this vision: updates and prayer requests, the ideas I'm praying over, and a space to share what God is doing and pray for one another. Sign in with Google to join. If you're new, I'll welcome you in.</p>
         <a class="btn b-google" href="/auth/login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</a>
       </div>
       <div data-state="signed-in" hidden>
-        <div class="who"><h3>Welcome, <span data-name></span></h3><span class="row-links"><a href="/account">Partner home</a><a href="/admin" data-admin hidden>Admin</a><a href="/auth/logout">Sign out</a></span></div>
-        <p>Thank you for carrying the vision with me. Here's the latest. In your <a href="/account#listening">partner home</a> you can pray over what I'm sensing from the Lord, send me prayer requests and update how you partner.</p>
+        <div class="who"><h3>Welcome, <span data-name></span></h3><span class="row-links"><a href="/community">Open the community</a><a href="/admin" data-admin hidden>Admin</a><a href="/auth/logout">Sign out</a></span></div>
+        <p>Thank you for carrying the vision with me. Here's the latest. In <a href="/community">the community</a> you can pray over what I'm sensing from the Lord, share with the other partners and pray for one another.</p>
         <ol class="updates" data-updates></ol>
       </div>
     </div>
@@ -361,15 +357,6 @@ footer strong{color:#fff;font-weight:600}
   var box = document.getElementById("partners");
   var out = box.querySelector('[data-state="signed-out"]');
   var inn = box.querySelector('[data-state="signed-in"]');
-  var params = new URLSearchParams(location.search);
-  var msg = params.get("signin");
-  if (msg) {
-    var note = box.querySelector('[data-msg="' + msg + '"]');
-    if (note) note.hidden = false;
-    params.delete("signin");
-    var q = params.toString();
-    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
-  }
   function el(tag, text) { var e = document.createElement(tag); if (text != null) e.textContent = text; return e; }
   function fmt(d) {
     var t = new Date(d + "T12:00:00");

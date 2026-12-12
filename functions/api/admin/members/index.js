@@ -5,8 +5,10 @@ import { route, readJson, text, oneOf, HttpError, stamp } from "../../../../lib/
 
 export const onRequestGet = route(async ({ env }) => {
   const { results } = await db(env).prepare(
-    `SELECT m.*, (SELECT COUNT(*) FROM prayer_requests p WHERE p.member_id = m.id) AS prayer_requests
-     FROM members m ORDER BY CASE m.status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END, lower(m.name), m.email`,
+    `SELECT m.*, (SELECT COUNT(*) FROM prayer_requests p WHERE p.member_id = m.id) AS prayer_requests,
+       i.name AS invited_by_name, i.email AS invited_by_email,
+       (SELECT COUNT(*) FROM members x WHERE x.invited_by = m.id) AS invited_count
+     FROM members m LEFT JOIN members i ON i.id = m.invited_by ORDER BY CASE m.status WHEN 'pending' THEN 0 WHEN 'approved' THEN 1 ELSE 2 END, lower(m.name), m.email`,
   ).all();
   return json({ members: results });
 }, { admin: true });
@@ -25,7 +27,7 @@ export const onRequestPost = route(async ({ request, env }) => {
     ).bind(status, name, name, status, stamp(), stamp(), existing.id).run();
     return json({ ok: true, id: existing.id });
   }
-  const r = await DB.prepare("INSERT INTO members (email, name, status, approved_at) VALUES (?, ?, ?, ?)")
+  const r = await DB.prepare("INSERT INTO members (email, name, status, approved_at, joined_via) VALUES (?, ?, ?, ?, 'admin')")
     .bind(email, name, status, status === "approved" ? stamp() : null)
     .run();
   return json({ ok: true, id: r.meta.last_row_id }, 201);

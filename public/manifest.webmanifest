@@ -1,0 +1,17 @@
+{
+  "name": "Ivan Kovalenko Ministries · Partner community",
+  "short_name": "Partners",
+  "description": "Updates, prayer and encouragement for those carrying the vision for revival in Los Angeles.",
+  "start_url": "/community",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff5b3a",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Together", "url": "/community#together" },
+    { "name": "Admin", "url": "/admin" }
+  ]
+}

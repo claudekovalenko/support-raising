@@ -39,6 +39,7 @@ export const onRequestDelete = route(async ({ env, params }) => {
     db(env).prepare("DELETE FROM post_prayers WHERE member_id = ? OR post_id IN (SELECT id FROM posts WHERE member_id = ?)").bind(row.id, row.id),
     db(env).prepare("DELETE FROM post_replies WHERE member_id = ? OR post_id IN (SELECT id FROM posts WHERE member_id = ?)").bind(row.id, row.id),
     db(env).prepare("DELETE FROM posts WHERE member_id = ?").bind(row.id),
+    db(env).prepare("UPDATE members SET invited_by = NULL WHERE invited_by = ?").bind(row.id),
     db(env).prepare("DELETE FROM members WHERE id = ?").bind(row.id),
   ]);
   return json({ ok: true });

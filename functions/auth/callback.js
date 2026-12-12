@@ -6,7 +6,7 @@ import {
 } from "../../lib/auth.js";
 import { resolveSignIn } from "../../lib/members.js";
 
-const back = (status) => `/?signin=${status}#partners`;
+const back = (status) => `/community?signin=${status}`;
 
 export async function onRequestGet({ request, env }) {
   let cfg;
@@ -54,7 +54,7 @@ export async function onRequestGet({ request, env }) {
   const fullName = String(claims.name || claims.given_name || "").slice(0, 80);
   let status;
   try {
-    status = await resolveSignIn(env, { email, name: fullName });
+    status = await resolveSignIn(env, { email, name: fullName, invite: pending.invite || null, ref: pending.ref || null });
   } catch (e) {
     if (e instanceof ConfigError) return configErrorResponse(e);
     throw e;

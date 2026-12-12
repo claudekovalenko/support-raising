@@ -10,8 +10,10 @@ vision. So the site is more than a giving page. It is a small community of partn
 
 | Page | Who | What it does |
 |---|---|---|
-| `/` | Everyone | The public vision page. Partners sign in with Google from the "Carry the vision" section and read the latest updates there. |
-| `/account` (partner home) | Approved partners | **From prayer**: ideas I believe the Lord may be putting on my heart, with Scripture and dated progress notes. Partners tap "I'll pray about this" and share what they sense. **Together**: partners share praise reports, prayer needs and things they sense from the Lord; they pray for one another ("I'll pray" / "Praise God!") and reply. **Carrying this together**: partners who opt in are listed with a short line about themselves. Also: a private prayer request to me, and their own details (how they partner, how to reach them). |
+| `/` | Everyone | The public vision page, with "Join the partner community" buttons. Signed-in partners also see the latest updates there. |
+| `/community` (signed out) | Everyone | The front door: what the community is, and **Sign in with Google**. New people's sign-in becomes a request to join. |
+| `/community` (signed in) | Approved partners | **Updates** with prayer requests. **Invite someone**: a personal link to share (share sheet, email or copy). The rest is below. Installable on a phone's home screen. (`/account` redirects here.) |
+| `/community` (also) | Approved partners | **From prayer**: ideas I believe the Lord may be putting on my heart, with Scripture and dated progress notes. Partners tap "I'll pray about this" and share what they sense. **Together**: partners share praise reports, prayer needs and things they sense from the Lord; they pray for one another ("I'll pray" / "Praise God!") and reply. **Carrying this together**: partners who opt in are listed with a short line about themselves. Also: a private prayer request to me, and their own details (how they partner, how to reach them). |
 | `/admin` | Admins (`ADMIN_EMAILS`) | Overview numbers, the **From prayer** notebook (private until shared), community moderation, requests to join, the partner list, updates, and prayer requests. |
 
 ### Keeping things up to date (in `/admin`)
@@ -25,6 +27,11 @@ vision. So the site is more than a giving page. It is a small community of partn
 - **Community**: post as yourself from your partner home (your posts show an "Ivan" badge).
   *Hide from partners* removes a post or reply from everyone's view but keeps it for you;
   *Delete* removes it for good.
+- **Grow the community**: create your **invite link** and share it in the Signal group, a text
+  or an email. Anyone who signs in through it comes straight in. *Make a new link* turns the old
+  one off; you can also turn it off entirely. Partners' own "invite a friend" links bring people
+  in as requests, marked "invited by …", so you still approve them. The partner list shows how
+  each person joined and how many people they've invited.
 - **Partners**: approve or decline requests, add someone by email before they sign in, edit
   names and private notes, or remove a partner and their data.
 - **Prayer requests**: private requests sent to you; mark each as prayed.
@@ -44,9 +51,9 @@ request, with data in **Cloudflare D1** (a SQLite database; tables are in `migra
 
 | Path | What it is |
 |---|---|
-| `public/` | `index.html` (the page), `account.html` + `account.js` (partner home), `admin.html` + `admin.js`, `app.css` / `app.js` (shared). |
+| `public/` | `index.html` (the page), `community.html` + `community.js` (the community), `admin.html` + `admin.js`, `app.css` / `app.js` (shared). |
 | `functions/auth/` | Google sign-in: `login`, `callback`, `me`, `logout`. |
-| `functions/api/` | Partner API: `updates`, `account`, `prayer`, `leadings` (from prayer), `community`. |
+| `functions/api/` | Partner API: `updates`, `account`, `prayer`, `leadings` (from prayer), `community`. Admin: `admin/invite` and the rest. |
 | `functions/api/admin/` | Admin API. Guarded twice: by `_middleware.js` and in each route. |
 | `lib/` | Shared server code: sign-in and cookies (`auth.js`), who is a partner (`members.js`), API helpers (`api.js`). |
 | `migrations/` | Database tables. New files are applied automatically on deploy. |
@@ -61,7 +68,8 @@ once. Changes (POST/PUT/DELETE) must come from the site's own pages.
 
 - `ADMIN_EMAILS`: always approved, and can open `/admin`.
 - `MEMBER_EMAILS` (optional): approved automatically the first time they sign in.
-- Anyone else who signs in with Google becomes a **request to join**. They see "I've got your
+- Anyone who signs in through your **invite link** (`/community?invite=…`) is approved straight away.
+- Anyone else who signs in with Google becomes a **request to join** (marked "invited by …" if a partner's link brought them). They see "I've got your
   request…", and you approve or decline them in `/admin`.
 
 ## Setup (one time)
@@ -127,8 +135,9 @@ Redeploy after changing secrets (Deployments → *Retry deployment*, or push a c
 
 ### 5. Sign in and invite partners
 
-Open `https://<site>/admin` and sign in. Add partners by their Google email, or send them the
-site and approve their requests as they come in. Start **From prayer** with what's on your heart.
+Open `https://<site>/admin` and sign in. Create your invite link under **Grow the community**
+and share it, add partners by their Google email, or send people to `https://<site>/community`
+and approve their requests as they come in. Start **From prayer** with what's on your heart.
 
 ### 6. Turn off the old GitHub Pages site
 

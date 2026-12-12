@@ -95,3 +95,20 @@ details.edit summary{cursor:pointer;font-weight:600;color:var(--coral-ink);font-
 footer{background:var(--deep);color:#bcb0b8;font-size:14px;padding:28px 0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer strong{color:#fff;font-weight:600}
+
+/* community join page */
+.hello.join{padding:clamp(48px,9vw,110px) 0}
+.hello .kicker{font-weight:600;font-size:15px;opacity:.9;margin:0 0 14px;color:#fff}
+.hello .small{font-size:14px;color:#ffd9cf;margin-top:14px}
+.hello .note{border-left:3px solid var(--sun);padding:4px 0 4px 14px;margin:20px 0 0;max-width:60ch}
+.hello .note p{margin:0;color:#fff}
+.hello .btn.google{margin-top:24px;background:#fff;color:#1b1420;min-height:50px;padding:0 24px}
+.btn.google svg{width:20px;height:20px}
+.inside{display:grid;gap:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));border-top:2px solid var(--ink)}
+.inside div{padding:24px 24px 24px 0;border-bottom:1px solid var(--line)}
+.inside b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:32px;color:var(--coral-ink);margin-bottom:6px}
+.inside p{margin:0;color:var(--muted)}
+.muted a{color:var(--coral-ink);font-weight:600}
+.update{list-style:none}
+.update p{margin:8px 0}
+.pray-list{margin:6px 0 0;padding-left:20px;color:var(--muted)}

@@ -17,6 +17,7 @@ export const onRequestGet = route(async ({ env }) => {
           WHERE r.created_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-7 days')) AS responses_week,
        (SELECT COUNT(*) FROM posts WHERE created_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-7 days')) AS posts_week,
        (SELECT COUNT(*) FROM members WHERE status = 'approved' AND show_in_community = 1) AS listed,
+       (SELECT COUNT(*) FROM members WHERE status = 'approved' AND approved_at >= strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-30 days')) AS joined_month,
        (SELECT MAX(date) FROM updates WHERE published = 1) AS last_update`,
   ).first();
   return json({ overview: s });

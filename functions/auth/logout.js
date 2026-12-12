@@ -3,5 +3,5 @@ import { clearCookie, redirect, SESSION_COOKIE, OAUTH_COOKIE } from "../../lib/a
 
 export function onRequest({ request }) {
   if (!["GET", "POST"].includes(request.method)) return new Response(null, { status: 405 });
-  return redirect("/?signin=signed-out#partners", [clearCookie(SESSION_COOKIE), clearCookie(OAUTH_COOKIE, "/auth")]);
+  return redirect("/community?signin=signed-out", [clearCookie(SESSION_COOKIE), clearCookie(OAUTH_COOKIE, "/auth")]);
 }

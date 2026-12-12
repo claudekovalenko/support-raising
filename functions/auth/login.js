@@ -8,14 +8,18 @@ export async function onRequestGet({ request, env }) {
   let cfg;
   try { cfg = config(env); } catch (e) { if (e instanceof ConfigError) return configErrorResponse(e); throw e; }
 
-  const origin = new URL(request.url).origin;
+  const reqUrl = new URL(request.url);
+  const origin = reqUrl.origin;
+  // Optional: ?invite=<code> (the admin's invite link) and ?ref=<partner id> ("invite a friend").
+  const invite = /^[A-Za-z0-9_-]{16,64}$/.test(reqUrl.searchParams.get("invite") || "") ? reqUrl.searchParams.get("invite") : null;
+  const ref = /^[1-9][0-9]{0,9}$/.test(reqUrl.searchParams.get("ref") || "") ? Number(reqUrl.searchParams.get("ref")) : null;
   const state = randomToken();
   const nonce = randomToken();
   const verifier = randomToken(48);
 
   // state, nonce and the PKCE verifier live in a short-lived signed, HttpOnly cookie.
   const pending = await sign(
-    { t: "oauth", state, nonce, verifier, exp: Math.floor(Date.now() / 1000) + OAUTH_TTL_SECONDS },
+    { t: "oauth", state, nonce, verifier, invite, ref, exp: Math.floor(Date.now() / 1000) + OAUTH_TTL_SECONDS },
     cfg.sessionSecret,
   );
 

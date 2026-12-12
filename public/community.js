@@ -2,15 +2,47 @@
   const { api, el, date, STATUS, fill, submit } = App;
   const show = (sel, on) => document.querySelectorAll(sel).forEach((e) => (e.hidden = !on));
 
+  // ?signin=… after Google, ?invite=… (the admin's link), ?ref=… (a friend's link)
+  const params = new URLSearchParams(location.search);
+  const signin = params.get("signin");
+  const invite = params.get("invite");
+  const ref = params.get("ref");
+  if (invite) sessionStorage.setItem("invite", invite);
+  if (ref) sessionStorage.setItem("ref", ref);
+  if (signin || invite || ref) {
+    ["signin", "invite", "ref"].forEach((k) => params.delete(k));
+    const q = params.toString();
+    history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+  }
+
+  function showLanding() {
+    show("[data-signed-out]", true);
+    const keptInvite = sessionStorage.getItem("invite");
+    const keptRef = sessionStorage.getItem("ref");
+    const msg = signin || (keptInvite ? "invited" : keptRef ? "friend" : null);
+    const note = msg && document.querySelector(`[data-msg="${msg}"]`);
+    if (note) note.hidden = false;
+    if (keptInvite) document.querySelector("[data-newhere]").hidden = true;
+    const q = new URLSearchParams();
+    if (keptInvite) q.set("invite", keptInvite);
+    if (keptRef) q.set("ref", keptRef);
+    const qs = q.toString();
+    document.querySelectorAll("[data-login]").forEach((a) => (a.href = "/auth/login" + (qs ? "?" + qs : "")));
+  }
+
   async function start() {
     let account;
     try {
       account = (await api("GET", "/api/account")).account;
     } catch (e) {
-      show("[data-signed-out]", true);
+      showLanding();
       return;
     }
+    sessionStorage.removeItem("invite");
+    sessionStorage.removeItem("ref");
     show("[data-signed-in]", true);
+    const isNew = signin === "welcome" && Date.now() - Date.parse(account.created_at) < 30 * 60 * 1000;
+    show("[data-first-time]", isNew);
     show("[data-admin]", account.isAdmin);
     document.querySelector("[data-name]").textContent = account.name.split(" ")[0] || "partner";
     document.querySelector("[data-email]").textContent = account.email;
@@ -44,9 +76,46 @@
       }
     });
 
+    // "Invite someone": a personal link; friends who sign in through it are marked as invited by you.
+    const link = `${location.origin}/community?ref=${account.id}`;
+    const linkBox = document.querySelector("[data-ref-link]");
+    const shareStatus = document.querySelector("[data-share-status]");
+    linkBox.value = link;
+    linkBox.addEventListener("focus", () => linkBox.select());
+    const text = "I'm part of a community praying for revival in Los Angeles with Ivan Kovalenko Ministries. Would you like to join us?";
+    document.querySelector("[data-share]").addEventListener("click", async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: "Join the partner community", text, url: link }); } catch {}
+      } else {
+        location.href = `mailto:?subject=${encodeURIComponent("Join the partner community")}&body=${encodeURIComponent(text + "\n\n" + link)}`;
+      }
+    });
+    document.querySelector("[data-copy]").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(link); shareStatus.textContent = "Copied."; }
+      catch { linkBox.select(); shareStatus.textContent = "Press Ctrl+C (or ⌘C) to copy."; }
+    });
+
+    loadUpdates();
     loadLeadings();
     loadCommunity();
     loadMyPrayer();
+  }
+
+  async function loadUpdates() {
+    const box = document.querySelector("[data-updates]");
+    const { updates } = await api("GET", "/api/updates");
+    if (!updates.length) {
+      box.replaceChildren(el("p", { class: "muted", text: "No updates yet." }));
+      return;
+    }
+    box.replaceChildren(...updates.slice(0, 10).map((u, i) =>
+      el(i < 2 ? "article" : "details", { class: "card update" },
+        i < 2
+          ? [el("div", { class: "meta", text: date(u.date) }), el("h3", { text: u.title })]
+          : el("summary", { style: "cursor:pointer" }, el("span", { class: "meta", style: "display:inline", text: date(u.date) + " · " }), el("b", { text: u.title })),
+        ...u.body.map((p) => el("p", { text: p })),
+        u.prayer.length ? [el("p", { style: "margin-bottom:0", text: "Please pray for:" }), el("ul", { class: "pray-list" }, ...u.prayer.map((p) => el("li", { text: p })))] : null,
+      )));
   }
 
   const KIND = { prayer: "Prayer need", praise: "Praise", word: "From the Lord" };

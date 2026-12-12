@@ -24,12 +24,13 @@
       e.preventDefault();
       if (await submit(af, "POST", "/api/admin/members", { done: "Added. They can sign in now.", reset: true })) refresh();
     });
+    wireInvite();
     $("[data-new-update]").replaceChildren(updateForm({ date: new Date().toISOString().slice(0, 10), published: false }));
     refresh();
   }
 
   function refresh() {
-    loadOverview(); loadLeadings(); loadCommunity(); loadMembers(); loadUpdates(); loadPrayer();
+    loadOverview(); loadLeadings(); loadCommunity(); loadInvite(); loadMembers(); loadUpdates(); loadPrayer();
   }
 
   async function loadOverview() {
@@ -37,6 +38,7 @@
     const stat = (n, label, small) => el("div", { class: "stat" }, el("b", { class: small ? "small" : "", text: n }), el("span", { text: label }));
     $("[data-stats]").replaceChildren(
       stat(o.partners, "partners"),
+      stat(o.joined_month, "joined in the last 30 days"),
       stat(o.pending, "waiting to join"),
       stat(o.praying, "praying regularly"),
       stat(`$${Number(o.monthly_total).toLocaleString()}`, `monthly intentions (${o.monthly})`),
@@ -141,6 +143,42 @@
     );
   }
 
+  // ---------- invite link ----------
+  function showInvite({ enabled, link }) {
+    show("[data-invite-on]", enabled);
+    show("[data-invite-off-box]", !enabled);
+    $("[data-invite-link]").value = link || "";
+  }
+  async function loadInvite() {
+    showInvite(await api("GET", "/api/admin/invite"));
+  }
+  async function inviteAction(action, message) {
+    try {
+      showInvite(await api("POST", "/api/admin/invite", { action }));
+      $("[data-invite-status]").textContent = message;
+    } catch (e) { $("[data-invite-status]").textContent = e.message; }
+  }
+  function wireInvite() {
+    $("[data-invite-create]").addEventListener("click", () => inviteAction("new", "Invite link created."));
+    $("[data-invite-new]").addEventListener("click", () => {
+      if (confirm("Make a new link? The current link will stop working.")) inviteAction("new", "New link made. The old one no longer works.");
+    });
+    $("[data-invite-off]").addEventListener("click", () => {
+      if (confirm("Turn the invite link off?")) inviteAction("off", "Invite link turned off.");
+    });
+    $("[data-invite-copy]").addEventListener("click", async () => {
+      const box = $("[data-invite-link]");
+      try { await navigator.clipboard.writeText(box.value); $("[data-invite-status]").textContent = "Copied."; }
+      catch { box.select(); $("[data-invite-status]").textContent = "Press Ctrl+C (or ⌘C) to copy."; }
+    });
+  }
+
+  const VIA = { "invite-link": "Invite link", friend: "Invited by a friend", request: "Asked to join", list: "Member list", admin: "Added by you" };
+  function joined(m) {
+    if (m.invited_by_name || m.invited_by_email) return `Invited by ${m.invited_by_name || m.invited_by_email}`;
+    return VIA[m.joined_via] || "";
+  }
+
   // ---------- partners ----------
   async function loadMembers() {
     const { members } = await api("GET", "/api/admin/members");
@@ -148,7 +186,7 @@
     $("[data-pending]").replaceChildren(
       ...(pending.length ? pending.map((m) =>
         el("div", { class: "card row", style: "justify-content:space-between" },
-          el("div", {}, el("b", { text: m.name || m.email }), el("div", { class: "muted", style: "font-size:14px", text: `${m.email} · asked ${date(m.created_at)}` })),
+          el("div", {}, el("b", { text: m.name || m.email }), el("div", { class: "muted", style: "font-size:14px", text: `${m.email} · asked ${date(m.created_at)}${m.invited_by_name || m.invited_by_email ? ` · invited by ${m.invited_by_name || m.invited_by_email}` : ""}` })),
           el("div", { class: "row" },
             el("button", { class: "btn small coral", type: "button", text: "Approve", onclick: () => setStatus(m, "approved") }),
             el("button", { class: "btn small ghost", type: "button", text: "Decline", onclick: () => setStatus(m, "declined") })))) :
@@ -189,6 +227,8 @@
         el("details", { class: "edit" }, el("summary", { text: "Edit" }), form)),
       el("td", { text: ways.join(", ") || "—" }),
       el("td", { text: reach.join(", ") || "—" }),
+      el("td", {}, el("div", { text: m.approved_at ? date(m.approved_at) : "" }),
+        el("div", { class: "muted", style: "font-size:14px", text: joined(m) + (m.invited_count ? ` · invited ${m.invited_count}` : "") })),
       el("td", { text: m.last_sign_in_at ? date(m.last_sign_in_at) : "Never" }),
       el("td", { text: m.prayer_requests ? `${m.prayer_requests} prayer req.` : "" }),
     );

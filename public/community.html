@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Partner home · Ivan Kovalenko Ministries</title>
+<title>Partner community · Ivan Kovalenko Ministries</title>
+<meta name="description" content="The partner community of Ivan Kovalenko Ministries: updates, prayer and encouragement for those carrying the vision for revival in Los Angeles.">
+<meta name="theme-color" content="#ff5b3a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -15,9 +20,10 @@
   <div class="wrap">
     <a class="brand" href="/">Ivan Kovalenko Ministries</a>
     <nav data-signed-in hidden>
+      <a href="#updates">Updates</a>
       <a href="#listening">From prayer</a>
       <a href="#together">Together</a>
-      <a href="/#partners">Updates</a>
+      <a href="#invite">Invite</a>
       <a href="#pray">Prayer requests</a>
       <a href="#partnering">My details</a>
       <a href="/admin" data-admin hidden>Admin</a>
@@ -26,21 +32,53 @@
   </div>
 </header>
 
-<div class="gate wrap" data-signed-out hidden>
-  <h1>Partner home</h1>
-  <p>This is where partners seek the Lord together: we pray over what He's putting on our hearts, share what He's doing, and carry one another's burdens. Please sign in with your Google account.</p>
-  <a class="btn coral" href="/auth/login">Sign in with Google</a>
+<div data-signed-out hidden>
+  <div class="hello join">
+    <div class="wrap">
+      <p class="kicker">Ivan Kovalenko Ministries · Los Angeles</p>
+      <h1>The partner <em>community</em></h1>
+      <p>A place for everyone carrying the vision for revival in Los Angeles. Read the updates, pray over what the Lord is putting on our hearts, and encourage one another along the way.</p>
+      <div class="notes-box">
+        <div class="note" data-msg="invited" hidden><p><strong>You've been invited.</strong> Sign in with Google and you'll come straight in.</p></div>
+        <div class="note" data-msg="friend" hidden><p><strong>A friend invited you.</strong> Sign in with Google to ask to join. I'll welcome you in as soon as I can.</p></div>
+        <div class="note" data-msg="pending" hidden><p><strong>Thanks for signing in.</strong> I've got your request to join. Once I've welcomed you in, sign in again here.</p></div>
+        <div class="note" data-msg="not-approved" hidden><p>That Google account isn't part of the community. If you think that's a mistake, please get in touch with me.</p></div>
+        <div class="note" data-msg="signed-out" hidden><p>You're signed out. Thank you for praying with us.</p></div>
+        <div class="note" data-msg="cancelled" hidden><p>Sign-in was cancelled. You can try again any time.</p></div>
+        <div class="note" data-msg="error" hidden><p>Something went wrong while signing in. Please try again.</p></div>
+      </div>
+      <a class="btn google" data-login href="/auth/login"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Sign in with Google</a>
+      <p class="small" data-newhere>New here? Signing in sends me a request to join, and I'll welcome you in.</p>
+    </div>
+  </div>
+  <main class="wrap">
+    <section>
+      <div class="inside">
+        <div><b>Updates</b><p>News from the work in Los Angeles, with prayer requests, as it happens.</p></div>
+        <div><b>From prayer</b><p>Ideas I believe the Lord may be putting on my heart, weighed against Scripture. Pray over them with me and tell me what you sense.</p></div>
+        <div><b>Together</b><p>Share what God is doing and what you need prayer for. Pray for one another and encourage each other.</p></div>
+      </div>
+      <p class="muted" style="margin-top:28px">Your email is never shown to other members. They see your first name and last initial, and only what you choose to share. <a href="/">Read the vision →</a></p>
+    </section>
+  </main>
 </div>
 
 <div data-signed-in hidden>
   <div class="hello">
     <div class="wrap">
       <h1>Welcome, <em data-name></em></h1>
+      <p data-first-time hidden><strong>You're in. Welcome to the community!</strong> Take a minute to say hello under "Together", and add yourself to the list of people carrying this.</p>
       <p>Thank you for carrying the vision with me. Before it's a plan, I want it to be something we've received from the Lord together, in prayer and in His Word. And I want us to be a community: praying for one another, sharing what God is doing, and spurring one another on.</p>
     </div>
   </div>
 
   <main class="wrap">
+    <section id="updates">
+      <h2>Updates</h2>
+      <p class="intro">News from the work and how you can pray.</p>
+      <div data-updates><p class="muted">Loading…</p></div>
+    </section>
+
     <section id="listening">
       <h2>From prayer</h2>
       <p class="intro">Ideas I believe the Lord may be putting on my heart. I hold them loosely until they're confirmed: weighed against Scripture, prayed through, and tested with the local church. Would you pray over them with me and tell me what you sense? <cite>"Test everything; hold fast what is good." 1 Thessalonians 5:21</cite></p>
@@ -66,6 +104,19 @@
         <h3>Carrying this together</h3>
         <p class="hint" style="margin:0 0 10px">Partners who chose to be listed. You can add yourself under "How you're partnering".</p>
         <ul class="people" data-people></ul>
+      </div>
+    </section>
+
+    <section id="invite">
+      <h2>Invite someone</h2>
+      <p class="intro">Know someone who'd want to pray with us? Send them your link. When they sign in, I'll see that you invited them and welcome them in.</p>
+      <div class="card">
+        <div class="row">
+          <input type="text" readonly data-ref-link aria-label="Your invite link" style="flex:1 1 280px">
+          <button class="btn coral" type="button" data-share>Share</button>
+          <button class="btn ghost" type="button" data-copy>Copy link</button>
+        </div>
+        <p class="status" role="status" data-share-status></p>
       </div>
     </section>
 
@@ -118,6 +169,6 @@
   <div class="wrap"><span><strong>Ivan Kovalenko Ministries</strong> · Los Angeles, California</span><span>Jesus is the center and the goal.</span></div>
 </footer>
 <script src="/app.js"></script>
-<script src="/account.js"></script>
+<script src="/community.js"></script>
 </body>
 </html>

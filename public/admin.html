@@ -18,10 +18,11 @@
       <a href="#listening">From prayer</a>
       <a href="#community">Community</a>
       <a href="#requests">Requests</a>
+      <a href="#grow">Invite</a>
       <a href="#partners">Partners</a>
       <a href="#updates">Updates</a>
       <a href="#prayer">Prayer requests</a>
-      <a href="/account">Partner home</a>
+      <a href="/community">Community</a>
       <a href="/auth/logout">Sign out</a>
     </nav>
   </div>
@@ -60,7 +61,7 @@
 
   <section id="community">
     <h2>Community</h2>
-    <p class="intro">What partners are sharing with one another. Post here yourself from <a href="/account#together">your partner home</a>; your posts are marked with your name. Hide anything that isn't right for the group: hidden posts disappear for partners but stay here.</p>
+    <p class="intro">What partners are sharing with one another. Post here yourself from <a href="/community#together">the community page</a>; your posts are marked with your name. Hide anything that isn't right for the group: hidden posts disappear for partners but stay here.</p>
     <div data-community></div>
   </section>
 
@@ -68,6 +69,28 @@
     <h2>Requests to join</h2>
     <p class="intro">People who signed in with Google but aren't partners yet.</p>
     <div data-pending></div>
+  </section>
+
+  <section id="grow">
+    <h2>Grow the community</h2>
+    <p class="intro">Share your invite link in the Signal group, a text or an email. Anyone who signs in through it comes straight in. Making a new link turns the old one off. Partners also have their own "invite a friend" link; those people show up under Requests to join, marked with who invited them.</p>
+    <div class="card">
+      <div data-invite-on hidden>
+        <div class="row">
+          <input type="text" readonly data-invite-link aria-label="Invite link" style="flex:1 1 320px">
+          <button class="btn coral" type="button" data-invite-copy>Copy link</button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn small ghost" type="button" data-invite-new>Make a new link</button>
+          <button class="linkish" type="button" data-invite-off>Turn the invite link off</button>
+        </div>
+      </div>
+      <div data-invite-off-box hidden>
+        <p style="margin:0 0 12px">The invite link is off. New people can still sign in and ask to join.</p>
+        <button class="btn coral" type="button" data-invite-create>Create an invite link</button>
+      </div>
+      <p class="status" role="status" data-invite-status></p>
+    </div>
   </section>
 
   <section id="partners">
@@ -82,7 +105,7 @@
       <div class="row"><button class="btn" type="submit">Add</button><p class="status" role="status"></p></div>
     </form>
     <div class="tablewrap"><table>
-      <thead><tr><th>Partner</th><th>Partnering</th><th>Reach by</th><th>Last signed in</th><th></th></tr></thead>
+      <thead><tr><th>Partner</th><th>Partnering</th><th>Reach by</th><th>Joined</th><th>Last signed in</th><th></th></tr></thead>
       <tbody data-members></tbody>
     </table></div>
   </section>
