@@ -588,12 +588,49 @@ try {
     }
   });
 
-  await test("the old /account address redirects to /community, and the app can be installed", async () => {
+  await test("the old /account address redirects to /community", async () => {
     const r = await get("/account");
     assert.ok([301, 302, 308].includes(r.status));
     assert.match(r.headers.get("location"), /\/community$/);
-    const m = await (await get("/manifest.webmanifest")).json();
-    assert.equal(m.start_url, "/community");
+  });
+
+  await test("installable app: manifest, icons, screenshots and service worker are all served", async () => {
+    const mr = await get("/manifest.webmanifest");
+    assert.equal(mr.status, 200);
+    const m = await mr.json();
+    assert.match(m.start_url, /^\/community/);
+    assert.equal(m.display, "standalone");
+    assert.ok(m.name && m.short_name && m.theme_color && m.background_color);
+    const sizes = m.icons.filter((i) => i.type === "image/png").map((i) => i.sizes);
+    assert.ok(sizes.includes("192x192") && sizes.includes("512x512"), "192 and 512 PNG icons");
+    assert.ok(m.icons.some((i) => i.purpose === "maskable"), "a maskable icon for Android");
+    for (const f of [...m.icons, ...m.screenshots]) {
+      const r = await get(f.src);
+      assert.equal(r.status, 200, f.src);
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (f.type === "image/png") {
+        assert.equal(buf.subarray(1, 4).toString(), "PNG", `${f.src} is a PNG`);
+        const [w, h] = f.sizes.split("x").map(Number);
+        assert.equal(buf.readUInt32BE(16), w, `${f.src} width`);
+        assert.equal(buf.readUInt32BE(20), h, `${f.src} height`);
+      }
+    }
+    const touch = await get("/apple-touch-icon.png");
+    assert.equal(touch.status, 200);
+    await touch.arrayBuffer();
+    for (const page of ["/", "/community", "/admin"]) {
+      const html = await (await get(page)).text();
+      assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest">/, `${page} links the manifest`);
+      assert.match(html, /apple-touch-icon/, `${page} has an iPhone icon`);
+    }
+    const sw = await get("/sw.js");
+    assert.equal(sw.status, 200);
+    assert.match(sw.headers.get("content-type") || "", /javascript/);
+    const code = await sw.text();
+    assert.match(code, /startsWith\("\/api\/"\)[^\n]*\/auth\/[^\n]*return/, "service worker skips /api and /auth");
+    const off = await get("/offline");
+    assert.equal(off.status, 200, "the offline page is served at /offline without a redirect");
+    assert.match(await off.text(), /You're <em>offline<\/em>/);
   });
 
   await test("logout clears the session cookie", async () => {

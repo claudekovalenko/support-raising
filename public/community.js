@@ -95,11 +95,52 @@
       catch { linkBox.select(); shareStatus.textContent = "Press Ctrl+C (or ⌘C) to copy."; }
     });
 
+    setUpInstall();
     loadUpdates();
     loadLeadings();
     loadCommunity();
     loadMyPrayer();
   }
+
+  // "Put the community on your phone": Chrome/Edge/Android give an install prompt; on an
+  // iPhone or iPad, Safari has no prompt, so we explain Share → Add to Home Screen.
+  let installEvent = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installEvent = e;
+    setUpInstall();
+  });
+  function setUpInstall() {
+    const box = document.querySelector("[data-install]");
+    if (!box || document.querySelector("[data-signed-in]").hidden) return;
+    const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (standalone || localStorage.getItem("install-dismissed")) { box.hidden = true; return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const btn = box.querySelector("[data-install-btn]");
+    if (installEvent) {
+      btn.hidden = false;
+      box.hidden = false;
+      btn.onclick = async () => {
+        installEvent.prompt();
+        const { outcome } = await installEvent.userChoice;
+        installEvent = null;
+        if (outcome === "accepted") box.hidden = true;
+      };
+    } else if (ios) {
+      box.querySelector("[data-install-text]").textContent =
+        "On iPhone or iPad: tap the Share button in Safari, then \u201cAdd to Home Screen\u201d. It will open like an app.";
+      btn.hidden = true;
+      box.hidden = false;
+    }
+    box.querySelector("[data-install-dismiss]").onclick = () => {
+      localStorage.setItem("install-dismissed", "1");
+      box.hidden = true;
+    };
+  }
+  window.addEventListener("appinstalled", () => {
+    const box = document.querySelector("[data-install]");
+    if (box) box.hidden = true;
+  });
 
   async function loadUpdates() {
     const box = document.querySelector("[data-updates]");

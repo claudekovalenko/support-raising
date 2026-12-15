@@ -78,3 +78,8 @@ window.App = (function () {
 
   return { api, el, date, STATUS, formData, fill, submit };
 })();
+
+// Installable app: register the service worker (it never caches partner data).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+}

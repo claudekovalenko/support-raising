@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ff5b3a">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Partners">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex, nofollow">
 <title>Partner with Ivan Kovalenko Ministries (draft)</title>
 <meta name="claude:search" content="A draft ministry partner page describing a vision for revival in Los Angeles. Visitors read the vision, the current areas of ministry and a podcast, and the ways to pray, give or stay connected. It opens with an illustrated sunrise over the Los Angeles skyline, with bold serif headlines in coral, deep ink and gold.">
@@ -386,6 +395,9 @@ footer strong{color:#fff;font-weight:600}
     })
     .catch(function () {});
 })();
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); });
+}
 </script>
 </body>
 </html>

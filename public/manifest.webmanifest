@@ -1,17 +1,30 @@
 {
+  "id": "/community",
   "name": "Ivan Kovalenko Ministries · Partner community",
   "short_name": "Partners",
   "description": "Updates, prayer and encouragement for those carrying the vision for revival in Los Angeles.",
-  "start_url": "/community",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/community?source=app",
   "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#ffffff",
   "theme_color": "#ff5b3a",
+  "categories": ["lifestyle", "social"],
   "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
     { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ],
+  "screenshots": [
+    { "src": "/screenshots/phone.png", "sizes": "780x1688", "type": "image/png", "form_factor": "narrow", "label": "The partner community" },
+    { "src": "/screenshots/wide.png", "sizes": "1440x900", "type": "image/png", "form_factor": "wide", "label": "The partner community" }
+  ],
   "shortcuts": [
-    { "name": "Together", "url": "/community#together" },
-    { "name": "Admin", "url": "/admin" }
+    { "name": "Updates", "url": "/community#updates", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Together", "url": "/community#together", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Admin", "url": "/admin", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
   ]
 }

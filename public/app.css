@@ -112,3 +112,23 @@ footer strong{color:#fff;font-weight:600}
 .update{list-style:none}
 .update p{margin:8px 0}
 .pray-list{margin:6px 0 0;padding-left:20px;color:var(--muted)}
+
+/* install the app */
+.card.install{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px;border-color:var(--coral)}
+.card.install div{flex:1 1 280px}
+.card.install b{display:block;font-size:18px}
+.card.install p{margin:4px 0 0;color:var(--muted)}
+
+/* phones: one scrollable row of menu links */
+@media (max-width: 700px) {
+  .top .wrap{padding-top:12px;padding-bottom:10px;gap:6px}
+  .top nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;width:100%;gap:18px;padding-bottom:4px}
+  .top nav::-webkit-scrollbar{display:none}
+  .top nav a{white-space:nowrap;flex:0 0 auto}
+  .hello{padding:24px 0 32px}
+}
+/* installed app: leave room for the phone's status bar and home indicator */
+@media (display-mode: standalone) {
+  .top{padding-top:env(safe-area-inset-top)}
+  footer{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+}

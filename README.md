@@ -43,6 +43,31 @@ phone number. The "Carrying this together" list is opt-in. Private prayer reques
 admin notes are only visible to admins. Partner details are only ever shown to the partner
 themselves and to admins.
 
+## The app (PWA)
+
+The community is an installable web app, so partners can put it on their home screen and open
+it full screen like any other app. There's nothing to download from an app store.
+
+- **iPhone / iPad:** open the community in **Safari** → Share → **Add to Home Screen**.
+- **Android:** Chrome shows **Install app** (or menu → *Install app* / *Add to Home screen*).
+- **Computer:** Chrome or Edge show an install icon in the address bar.
+
+Signed-in partners see a "Put the community on your phone" card with the right steps for their
+device (they can dismiss it). The app opens on `/community`. Long-press the icon for shortcuts
+to Updates, Together and Admin.
+
+What makes it work: `public/manifest.webmanifest` (name, colours, icons, screenshots),
+`public/sw.js` (the service worker), `public/offline.html` and the icons in `public/`.
+The service worker keeps only the public page shells, styles and icons on the device, so the app
+opens quickly and shows a friendly page when offline. **Partner data (`/api/*`) and sign-in
+(`/auth/*`) are never cached.** When you change the pages, bump `CACHE` in `sw.js`
+(e.g. `ikm-shell-v3`) so phones pick up the new files straight away.
+
+To link to it from another site (e.g. ivankovalenko.com), use `https://<site>/community`, or
+your invite link (`https://<site>/community?invite=…`) to let people straight in.
+The app can later be wrapped for the Google Play Store with [PWABuilder](https://www.pwabuilder.com)
+using the same address.
+
 ## How it's built
 
 The pages are static files in `public/`. Everything partner-only comes from small server
